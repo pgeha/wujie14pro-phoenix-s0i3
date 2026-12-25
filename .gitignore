@@ -1,0 +1,16 @@
+# Build outputs & macOS clutter
+.DS_Store
+*.o
+*.dSYM/
+build/
+*.kext/
+
+# Never commit raw firmware, VBIOS, or OEM ACPI tables containing product keys
+*.aml
+*.bin
+*.rom
+*.zip
+*.tar
+*.tar.gz
+MSDM*
+SLIC*

@@ -1,0 +1,25 @@
+20:58:04
+20:58  up 4 mins, 1 user, load averages: 2.94 2.68 1.31
+debug.phxs0ix_sleeps: 1
+debug.phxs0ix_last_ms: 8865
+debug.phxs0ix_last_loops: 1
+debug.phxs0ix_s0i3_status: 1
+debug.phxs0ix_s0i3_hints: 1
+debug.phxs0ix_s0i3_last_us: 8340547
+debug.phxs0ix_s0i3_total_us: 8340547
+debug.phxs0ix_swdrips_last_us: 8869902
+debug.phxs0ix_fch_s0i3_us: 8340547
+debug.phxs0ix_pmc_idlemask_slp: 266026677
+debug.phxs0ix_pmc_idlemask_q: 268123829
+debug.phxs0ix_pmc_idlemask_act: 268123829
+debug.phxs0ix_pmc_live: idlemask=0x0dc03635 scr1=0xff00020f scr4=0x00000001 | live0..7: ffffff10 ff00020f 01000000 50041000 00000001 0dc03635 00000100 0001c1b4 | q0..7: 3fffff22 ff000004 00000000 50041001 00000000 0ffb3eb5 00000100 0001c1b4
+debug.phxs0ix_blockers: none
+debug.phxs0ix_raw_metrics: ver=3 s0i2=0 ent=401382 res=127972 [1]=9112 [15]=4898227544718835715 [17]=9112 [31]=139225659867153
+debug.phxs0ix_pci_d0: 2:0.0(14c3:0608)=D3* 64:0.0(1022:14ec)=D3* 63:0.0(1022:14ec)=D3* 63:0.1(1022:1502)=D3* 62:0.0(1002:15bf)=D0 62:0.1(1002:1640)=D3* 62:0.2(1022:15c7)=D0 0:1.2(1022:14ed)=D0 0:2.2(1022:14ee)=D3* 0:4.1(1022:14ef)=D3* 0:8.1(1022:14eb)=D0 0:8.2(1022:14eb)=D0 0:8.3(1022:14eb)=D0
+debug.phxs0ix_cpu_diag: pm1_cnt(live=0x0001 q=0x0001 a=0x0001) | rapl(esu=16 d=2459 pkg_uj=37521 avg_mw=4) | bsp(mp=45980 ap=20893 cfg=0x484848 misc=0x104004b92 lvt=0x100dd tm=0/0) | aps(n=15 mp_max=21052 ap_max=13022 cfg_xor=0x0 misc_and=0x104004b92 tm_max=0 lvt_unm=0x0) | fchpm(00=e3060b77 04=00010403 08=021c0514 0c=55432106 80=00260001 90=ffffffff)
+debug.phxs0ix_ioapic_wake: irq7_q=0x0001a047_00000000 irq9_q=0x0000a049_00000000 pm1_sts=0x0400 pm1_en=0x0020 gpe0_sts=0x00000000 gpe0_en=0x00010200 ec66=0x08 | q: irq7=0x0001a047 irq9=0x0000a049 ec66=0x08 drained=0(0x00)
+debug.phx_pm_busy: 19
+debug.phx_pm_gfxclk: 800
+debug.phx_pm_vdd_mw: 2094
+debug.phx_pm_dcn_s0i3_rc: 0
+debug.phx_pm_gc_s0i3_restores: 0

@@ -1,0 +1,173 @@
+================================================================
+=== Wujie 14 Pro Linux GFXOFF & idlemask Truth 2026-12-25 12:08:18 ===
+DRI_DIR=/sys/kernel/debug/dri/0000:62:00.0  CARD_DEV=/sys/class/drm/card1/device
+================================================================
+--- 1. BASELINE (GFXOFF=1 default) ---
+idlemask:      SMU idlemask : 0x3fda3e95
+gfxoff_val:    1
+gfxoff_status: ERR
+gfxoff_count:  ERR
+BAT0 power_now=22070000
+--- 2. DISABLE GFXOFF (write u32 0 -> amdgpu_gfxoff) ---
+idlemask (GFXOFF=0):      SMU idlemask : 0x3fda3e15
+gfxoff_status (GFXOFF=0): ERR
+BAT0 power_now (GFXOFF=0)=22050000
+--- 3. gpu_metrics & busy & features (while GFXOFF=0) ---
+ 01020078 0e670ee4 15ae0d48 0feb0d2f
+ 0ef10d61 0dd110f1 ffff0df7 000000de
+ cbd6b3d2 00000012 ffff2ff1 31c30678
+ 15750125 0012000c 00110010 000d10d3
+ 04040320 0af00af0 03200320 ffffffff
+ ffffffff ffffffff 113006e0 06e006e0
+ 06e006e0 06e01130 ffff1130 00000000
+ ffffffff ffffffff
+gpu_busy_percent: 2
+pp_dpm_sclk:
+0: 800Mhz *
+1: 1100Mhz 
+2: 2700Mhz 
+pp_features:
+--- 4. Read key GC/RLC/SDMA/CP regs via amdgpu_regs2 (while GFXOFF=0) ---
+  0x02000: 0x00000030
+  0x02002: 0x0000000c
+  0x02004: 0x0000302c
+  0x02005: 0x00000006
+  0x0219f: 0x00000000
+  0x021a0: 0x00000000
+  0x021c2: 0x00400000
+  0x03041: 0x20a0080a
+  0x03049: 0x85fc0000
+  0x0306a: 0x85fc0000
+  0x0127c: 0x10002441
+  0x01285: 0x46deed57
+  0x0128e: 0x00000001
+  0x0129c: 0x1f000689
+  0x012bc: 0x00400002
+  0x0a802: 0x00000000
+  0x0a803: 0x00000000
+  0x0a980: 0x00000000
+  0x0a982: 0x00000000
+  0x0a98a: 0x000030e8
+  0x0c807: 0x0c000000
+  0x0c904: 0x40000000
+  0x0ce0c: 0x00f00188
+  0x0ec00: 0x00000001
+  0x0ec02: 0x00887074
+  0x0ec03: 0x00003c8c
+  0x0ec04: 0x00000000
+  0x0ec42: 0x22cd4dab
+  0x0ec43: 0x00000001
+  0x0ec44: 0x08080808
+  0x0ec45: 0x00000003
+  0x0ec48: 0x000600c0
+  0x0ec49: 0x0000363f
+  0x0ec78: 0x00001388
+  0x0ec80: 0x00000003
+  0x0ee66: 0x00000000
+  0x0ee67: 0x00000000
+  0x0ee68: 0x00ff00c7
+  0x0ee69: 0x00ff01c7
+  0x0ee6a: 0x00000001
+  0x0ee6b: 0x000c001a
+  0x0ee7e: 0xc000001f
+  0x0f89a: 0x08084000
+  0x00cd7: 0xd3e015c8
+  0x00ff4: 0x58535853
+  0x1a6cd: 0x000c0200
+--- 5. RE-ENABLE GFXOFF (write u32 1 -> amdgpu_gfxoff) ---
+idlemask (GFXOFF=1):      SMU idlemask : 0x3fda3e95
+gfxoff_status (GFXOFF=1): ERR
+gfxoff_count (GFXOFF=1):  ERR
+BAT0 power_now (GFXOFF=1)=22060000
+--- 6. Test IPU (63:00.1 amdxdna) runtime PM effect on idlemask ---
+63:00.1 power_state: D3hot
+63:00.1 driver: ../../../../bus/pci/drivers/amdxdna
+63:00.1 D0 -> state=D0 idlemask=SMU idlemask : 0x3fda3a95
+63:00.1 auto -> state=D0 idlemask=SMU idlemask : 0x3fda3a95
+--- 7. amdgpu_firmware_info ---
+VCE feature version: 0, firmware version: 0x00000000
+UVD feature version: 0, firmware version: 0x00000000
+MC feature version: 0, firmware version: 0x00000000
+ME feature version: 35, firmware version: 0x00000067
+PFP feature version: 35, firmware version: 0x0000006f
+CE feature version: 0, firmware version: 0x00000000
+RLC feature version: 1, firmware version: 0x0000008c
+RLC SRLC feature version: 0, firmware version: 0x00000000
+RLC SRLG feature version: 0, firmware version: 0x00000000
+RLC SRLS feature version: 0, firmware version: 0x00000000
+RLCP feature version: 1, firmware version: 0x0000000f
+RLCV feature version: 0, firmware version: 0x00000000
+MEC feature version: 35, firmware version: 0x00000046
+IMU feature version: 0, firmware version: 0x0b012500
+SOS feature version: 0, firmware version: 0x00000000
+ASD feature version: 553648409, firmware version: 0x21000119
+TA XGMI feature version: 0x00000000, firmware version: 0x00000000
+TA RAS feature version: 0x00000000, firmware version: 0x00000000
+TA HDCP feature version: 0x00000000, firmware version: 0x17000053
+TA DTM feature version: 0x00000000, firmware version: 0x1200001f
+TA RAP feature version: 0x00000000, firmware version: 0x00000000
+TA SECUREDISPLAY feature version: 0x00000000, firmware version: 0x00000000
+SMC feature version: 0, program: 4, firmware version: 0x044c1b00 (76.27.0)
+SDMA0 feature version: 60, firmware version: 0x00000018
+VCN feature version: 0, firmware version: 0x09118037
+DMCU feature version: 0, firmware version: 0x00000000
+DMCUB feature version: 0, firmware version: 0x08006500
+TOC feature version: 0, firmware version: 0x0000000b
+MES_KIQ feature version: 6, firmware version: 0x00000113
+MES feature version: 1, firmware version: 0x00000096
+VPE feature version: 0, firmware version: 0x00000000
+VBIOS version: 113-PHXGENERIC-001
+--- 8. amdgpu_pm_info ---
+GFX Clocks and Power:
+	2800 MHz (MCLK)
+	800 MHz (SCLK)
+	0 MHz (PSTATE_SCLK)
+	0 MHz (PSTATE_MCLK)
+	889 mV (VDDGFX)
+	685 mV (VDDNB)
+	4.81 W (average SoC including CPU)
+	7.20 W (current SoC including CPU)
+
+GPU Temperature: 34 C
+GPU Load: 0 %
+VCN Load: 0 %
+
+SMC Feature Mask: 0x05a5f3f1f3fbffff
+VCN: Powered down
+
+Clock Gating Flags Mask: 0x3b8099301
+	Graphics Fine Grain Clock Gating: On
+	Graphics Medium Grain Clock Gating: On
+	Graphics Medium Grain memory Light Sleep: Off
+	Graphics Coarse Grain Clock Gating: Off
+	Graphics Coarse Grain memory Light Sleep: Off
+	Graphics Coarse Grain Tree Shader Clock Gating: Off
+	Graphics Coarse Grain Tree Shader Light Sleep: Off
+	Graphics Command Processor Light Sleep: Off
+	Graphics Run List Controller Light Sleep: Off
+	Graphics 3D Coarse Grain Clock Gating: Off
+	Graphics 3D Coarse Grain memory Light Sleep: Off
+	Memory Controller Light Sleep: On
+	Memory Controller Medium Grain Clock Gating: On
+	System Direct Memory Access Light Sleep: Off
+	System Direct Memory Access Medium Grain Clock Gating: Off
+	Bus Interface Medium Grain Clock Gating: On
+	Bus Interface Light Sleep: On
+	Unified Video Decoder Medium Grain Clock Gating: Off
+	Video Compression Engine Medium Grain Clock Gating: Off
+	Host Data Path Light Sleep: On
+	Host Data Path Medium Grain Clock Gating: On
+	Digital Right Management Medium Grain Clock Gating: Off
+	Digital Right Management Light Sleep: Off
+	Rom Medium Grain Clock Gating: Off
+	Data Fabric Medium Grain Clock Gating: Off
+	VCN Medium Grain Clock Gating: Off
+	Host Data Path Deep Sleep: Off
+	Host Data Path Shutdown: Off
+	Interrupt Handler Clock Gating: On
+	JPEG Medium Grain Clock Gating: Off
+	Repeater Fine Grain Clock Gating: On
+	Perfmon Clock Gating: On
+	Address Translation Hub Medium Grain Clock Gating: On
+	Address Translation Hub Light Sleep: On
+

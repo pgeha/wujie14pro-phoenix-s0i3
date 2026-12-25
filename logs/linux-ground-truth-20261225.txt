@@ -1,0 +1,717 @@
+================================================================
+=== Wujie 14 Pro Linux S0i3 Ground-Truth Check 2026-12-25 10:48:34 ===
+================================================================
+--- Kernel & DMI ---
+Linux archiso 7.3.6-arch1-2 #1 SMP PREEMPT_DYNAMIC Sat, 28 Nov 2026 21:15:57 +0000 x86_64 GNU/Linux
+	Vendor: INSYDE Corp.
+	Version: T140_PHX_V18
+	Release Date: 10/07/2023
+	Platform Firmware Revision: 144.46
+	Embedded Controller Firmware Revision: 0.18
+	Manufacturer: MECHREVO
+	Product Name: WUJIE14 PRO
+	Version: WUJIE14
+	Option 1: String1 for Type12 Equipment Manufacturer
+	Option 2: String2 for Type12 Equipment Manufacturer
+	Option 3: String3 for Type12 Equipment Manufacturer
+	Option 4: String4 for Type12 Equipment Manufacturer
+mem_sleep: [s2idle]
+state: freeze mem disk
+--- Power Supply ---
+[/sys/class/power_supply/ADP1] type=Mains status= online=0 cap= energy_now= charge_now= power_now=
+[/sys/class/power_supply/BAT0] type=Battery status=Discharging online= cap=50 energy_now=27490000 charge_now= power_now=3860000
+[/sys/class/power_supply/ucsi-source-psy-USBC000:001] type=USB status=Not charging online=0 cap= energy_now= charge_now= power_now=
+[/sys/class/power_supply/ucsi-source-psy-USBC000:002] type=USB status=Not charging online=0 cap= energy_now= charge_now= power_now=
+--- CPUIdle ---
+driver=acpi_idle gov=menu
+  state0: name=POLL desc=CPUIDLE CORE POLL IDLE lat=0 dis=0
+  state1: name=C1 desc=ACPI FFH MWAIT 0x0 lat=1 dis=0
+  state2: name=C2 desc=ACPI IOPORT 0x414 lat=18 dis=0
+  state3: name=C3 desc=ACPI IOPORT 0x415 lat=350 dis=0
+--- PRE-SLEEP amd_pmc ---
+>>> /sys/kernel/debug/amd_pmc/amd_pmc_idlemask
+SMU idlemask : 0x3fdabe95
+>>> /sys/kernel/debug/amd_pmc/s0ix_stats
+=== S0ix statistics ===
+S0ix Entry Time: 0
+S0ix Exit Time: 0
+Residency Time: 0
+>>> /sys/kernel/debug/amd_pmc/smu_fw_info
+
+=== SMU Statistics ===
+Table Version: 0
+Hint Count: 0
+Last S0i3 Status: Unknown/Fail
+Time (in us) to S0i3: 0
+Time (in us) in S0i3: 0
+Time (in us) to resume from S0i3: 0
+
+=== Active time (in us) ===
+DISPLAY  : 0
+VDD      : 0
+ACP      : 0
+VCN      : 0
+ISP      : 0
+DF       : 0
+USB3_0   : 0
+USB3_1   : 0
+USB3_3   : 0
+USB3_4   : 0
+USB4_0   : 0
+USB4_1   : 0
+MPM      : 0
+JPEG     : 0
+IPU      : 0
+UMSCH    : 0
+>>> /sys/devices/platform/AMDI0009:00/driver_override
+(null)
+>>> /sys/devices/platform/AMDI0009:00/modalias
+acpi:AMDI0009:PNP0D80:
+>>> /sys/devices/platform/AMDI0009:00/smu_fw_version
+76.27.0
+>>> /sys/devices/platform/AMDI0009:00/smu_program
+4
+>>> /sys/devices/platform/AMDI0009:00/uevent
+DRIVER=amd_pmc
+MODALIAS=acpi:AMDI0009:PNP0D80:
+--- NVMe APST & Power States ---
+default_ps_max_latency_us=100000
+Node                  Generic               SN                   Model                                    Namespace  Usage                      Format           FW Rev
+--------------------- --------------------- -------------------- ---------------------------------------- ---------- -------------------------- ---------------- --------
+/dev/nvme0n1          /dev/ng0n1            50026B73825C6269     KINGSTON OM8SEP41024Q-A0                 0x1          1.02  TB /   1.02  TB    512   B +  0 B   SBI00111
+mn        : KINGSTON OM8SEP41024Q-A0
+fr        : SBI00111
+apsta     : 0x1
+ps        : 5 states
+ps      mp state             enlat   exlat rrt rrl rwt rwl
+get-feature:0x0c (Autonomous Power State Transition), Current value:0x00000001
+Autonomous Power State Transition Enable (APSTE) : Enabled
+	Auto PST Entries	.................
+	Entry[ 0]
+	.................
+  Idle Time Prior to Transition (ITPT) : 100 ms
+  Idle Transition Power State (ITPS)   : 3
+	.................
+	Entry[ 1]
+	.................
+  Idle Time Prior to Transition (ITPT) : 100 ms
+  Idle Transition Power State (ITPS)   : 3
+	.................
+	Entry[ 2]
+	.................
+  Idle Time Prior to Transition (ITPT) : 100 ms
+  Idle Transition Power State (ITPS)   : 3
+	.................
+	Entry[ 3]
+	.................
+  Idle Time Prior to Transition (ITPT) : 2000 ms
+  Idle Transition Power State (ITPS)   : 4
+	.................
+	Entry[ 4]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[ 5]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[ 6]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[ 7]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[ 8]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[ 9]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[10]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[11]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[12]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[13]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[14]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[15]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[16]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[17]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[18]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[19]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[20]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[21]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[22]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[23]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[24]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[25]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[26]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[27]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[28]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[29]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[30]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+	Entry[31]
+	.................
+  Idle Time Prior to Transition (ITPT) : 0 ms
+  Idle Transition Power State (ITPS)   : 0
+	.................
+--- PCIe Devices & ASPM/L1SS/CLKPM/LTR ---
+00:00.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Root Complex [1022:14e8]
+00:00.2 IOMMU [0806]: Advanced Micro Devices, Inc. [AMD] Phoenix IOMMU [1022:14e9]
+00:01.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge [1022:14ea]
+00:01.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Phoenix GPP Bridge [1022:14ed]
+00:02.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge [1022:14ea]
+00:02.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Phoenix GPP Bridge [1022:14ee]
+00:03.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge [1022:14ea]
+00:04.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge [1022:14ea]
+00:04.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Family 19h USB4/Thunderbolt PCIe tunnel [1022:14ef]
+00:08.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge [1022:14ea]
+00:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Phoenix Internal GPP Bridge to Bus [C:A] [1022:14eb]
+00:08.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Phoenix Internal GPP Bridge to Bus [C:A] [1022:14eb]
+00:08.3 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Phoenix Internal GPP Bridge to Bus [C:A] [1022:14eb]
+00:14.0 SMBus [0c05]: Advanced Micro Devices, Inc. [AMD] FCH SMBus Controller [1022:790b] (rev 71)
+00:14.3 ISA bridge [0601]: Advanced Micro Devices, Inc. [AMD] FCH LPC Bridge [1022:790e] (rev 51)
+00:18.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 0 [1022:14f0]
+00:18.1 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 1 [1022:14f1]
+00:18.2 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 2 [1022:14f2]
+00:18.3 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 3 [1022:14f3]
+00:18.4 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 4 [1022:14f4]
+00:18.5 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 5 [1022:14f5]
+00:18.6 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 6 [1022:14f6]
+00:18.7 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 7 [1022:14f7]
+01:00.0 Non-Volatile memory controller [0108]: Kingston Technology Company, Inc. OM8SEP4 PCIe 4 NVMe SSD (TLC) (DRAM-less) [2646:5014] (rev 03)
+02:00.0 Network controller [0280]: MEDIATEK Corp. MT7921K (RZ608) Wi-Fi 6E 80MHz [14c3:0608]
+62:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c2)
+62:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Radeon High Definition Audio Controller [1002:1640]
+62:00.2 Encryption controller [1080]: Advanced Micro Devices, Inc. [AMD] Phoenix CCP/PSP 3.0 Device [1022:15c7]
+62:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15b9]
+62:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15ba]
+62:00.5 Multimedia controller [0480]: Advanced Micro Devices, Inc. [AMD] Audio Coprocessor [1022:15e2] (rev 63)
+62:00.6 Audio device [0403]: Advanced Micro Devices, Inc. [AMD] Ryzen HD Audio Controller [1022:15e3]
+63:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Function [1022:14ec]
+63:00.1 Signal processing controller [1180]: Advanced Micro Devices, Inc. [AMD] AMD IPU Device [1022:1502]
+64:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Function [1022:14ec]
+64:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15c0]
+64:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15c1]
+64:00.6 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Pink Sardine USB4/Thunderbolt NHI controller #2 [1022:1669]
+00:00.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Root Complex
+00:00.2 IOMMU: Advanced Micro Devices, Inc. [AMD] Phoenix IOMMU
+00:01.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge
+00:01.2 PCI bridge: Advanced Micro Devices, Inc. [AMD] Phoenix GPP Bridge (prog-if 00 [Normal decode])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #1, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+		DevCtl2: Completion Timeout: 65ms to 210ms, TimeoutDis- ARIFwd-
+		L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+
+		L1SubCtl1: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+		L1SubCtl2: T_PwrOn=150us
+	Kernel driver in use: pcieport
+00:02.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge
+00:02.2 PCI bridge: Advanced Micro Devices, Inc. [AMD] Phoenix GPP Bridge (prog-if 00 [Normal decode])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #4, Speed 16GT/s, Width x1, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+		DevCtl2: Completion Timeout: 65ms to 210ms, TimeoutDis- ARIFwd-
+		L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+
+		L1SubCtl1: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+		L1SubCtl2: T_PwrOn=150us
+	Kernel driver in use: pcieport
+00:03.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge
+00:04.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge
+00:04.1 PCI bridge: Advanced Micro Devices, Inc. [AMD] Family 19h USB4/Thunderbolt PCIe tunnel (prog-if 00 [Normal decode])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #247, Speed 2.5GT/s, Width x1, ASPM L1, Exit Latency L1 <4us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk-
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+	Kernel driver in use: pcieport
+00:08.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Host Bridge
+00:08.1 PCI bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Internal GPP Bridge to Bus [C:A] (prog-if 00 [Normal decode])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+	Kernel driver in use: pcieport
+00:08.2 PCI bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Internal GPP Bridge to Bus [C:A] (prog-if 00 [Normal decode])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+	Kernel driver in use: pcieport
+00:08.3 PCI bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Internal GPP Bridge to Bus [C:A] (prog-if 00 [Normal decode])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+	Kernel driver in use: pcieport
+00:14.0 SMBus: Advanced Micro Devices, Inc. [AMD] FCH SMBus Controller (rev 71)
+	Kernel driver in use: piix4_smbus
+00:14.3 ISA bridge: Advanced Micro Devices, Inc. [AMD] FCH LPC Bridge (rev 51)
+00:18.0 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 0
+00:18.1 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 1
+00:18.2 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 2
+00:18.3 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 3
+	Kernel driver in use: k10temp
+00:18.4 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 4
+00:18.5 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 5
+00:18.6 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 6
+00:18.7 Host bridge: Advanced Micro Devices, Inc. [AMD] Phoenix Data Fabric; Function 7
+01:00.0 Non-Volatile memory controller: Kingston Technology Company, Inc. OM8SEP4 PCIe 4 NVMe SSD (TLC) (DRAM-less) (rev 03) (prog-if 02 [NVM Express])
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <8us
+		LnkCtl:	ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+		L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+
+		L1SubCtl1: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+		L1SubCtl2: T_PwrOn=150us
+	Kernel driver in use: nvme
+02:00.0 Network controller: MEDIATEK Corp. MT7921K (RZ608) Wi-Fi 6E 80MHz
+		LnkCap:	Port #1, Speed 5GT/s, Width x1, ASPM L0s L1, Exit Latency L0s <2us, L1 <8us
+		LnkCtl:	ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+		DevCtl2: Completion Timeout: 260ms to 900ms, TimeoutDis-
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+		L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+
+		L1SubCtl1: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+		L1SubCtl2: T_PwrOn=150us
+	Kernel driver in use: mt7921e
+62:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c2) (prog-if 00 [VGA controller])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: amdgpu
+62:00.1 Audio device: Advanced Micro Devices, Inc. [AMD/ATI] Radeon High Definition Audio Controller (prog-if 00 [HDA compatible])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: snd_hda_intel
+62:00.2 Encryption controller: Advanced Micro Devices, Inc. [AMD] Phoenix CCP/PSP 3.0 Device
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: ccp
+62:00.3 USB controller: Advanced Micro Devices, Inc. [AMD] Device 15b9 (prog-if 30 [XHCI])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: xhci_hcd
+62:00.4 USB controller: Advanced Micro Devices, Inc. [AMD] Device 15ba (prog-if 30 [XHCI])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: xhci_hcd
+62:00.5 Multimedia controller: Advanced Micro Devices, Inc. [AMD] Audio Coprocessor (rev 63)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: snd_pci_ps
+62:00.6 Audio device: Advanced Micro Devices, Inc. [AMD] Ryzen HD Audio Controller (prog-if 00 [HDA compatible])
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: snd_hda_intel
+63:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Function
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+63:00.1 Signal processing controller: Advanced Micro Devices, Inc. [AMD] AMD IPU Device
+		Status: D3 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: amdxdna
+64:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Phoenix Dummy Function
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+64:00.3 USB controller: Advanced Micro Devices, Inc. [AMD] Device 15c0 (prog-if 30 [XHCI])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: xhci_hcd
+64:00.4 USB controller: Advanced Micro Devices, Inc. [AMD] Device 15c1 (prog-if 30 [XHCI])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: xhci_hcd
+64:00.6 USB controller: Advanced Micro Devices, Inc. [AMD] Pink Sardine USB4/Thunderbolt NHI controller #2 (prog-if 40 [USB4 Host Interface])
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+	Kernel driver in use: thunderbolt
+--- USB & ACPI Wakeup ---
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 27c6:609a Shenzhen Goodix Technology Co.,Ltd. Goodix USB2.0 MISC
+Bus 001 Device 003: ID 0e8d:0608 MediaTek Inc. Wireless_Device
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 24a9:205a HIKSEMI Flash Drive     
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 30c9:008c Luxvisions Innotech Limited Integrated Camera
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 005 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 006 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 007 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 008 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Device	S-state	  Status   Sysfs node
+GPP0	  S4	*disabled
+GPP1	  S4	*enabled   pci:0000:00:01.2
+GPP2	  S4	*disabled
+GPP5	  S4	*disabled
+GPP6	  S4	*enabled   pci:0000:00:02.2
+GPP7	  S4	*disabled
+GP11	  S4	*disabled
+SWUS	  S4	*disabled
+GP12	  S4	*enabled   pci:0000:00:04.1
+SWUS	  S4	*disabled
+XHC0	  S3	*enabled   pci:0000:62:00.3
+XHC1	  S3	*enabled   pci:0000:62:00.4
+XHC2	  S4	*disabled  pci:0000:64:00.0
+NHI0	  S4	*disabled
+XHC3	  S3	*enabled   pci:0000:64:00.3
+NHI1	  S4	*enabled   pci:0000:64:00.6
+XHC4	  S3	*enabled   pci:0000:64:00.4
+--- Boot dmesg (amd_pmc / amdgpu / nvme / usb4 / mt7921 / acpi) ---
+[    0.005429] ACPI: PM-Timer IO Port: 0x408
+[    0.260965] ACPI: PM: Registering ACPI NVS region [mem 0x09f00000-0x09f3bfff] (245760 bytes)
+[    0.260965] ACPI: PM: Registering ACPI NVS region [mem 0x52f7f000-0x5af7efff] (134217728 bytes)
+[    0.325528] ACPI: USB4 _OSC: OS supports USB3+ DisplayPort+ PCIe+ XDomain+
+[    0.325530] ACPI: USB4 _OSC: OS controls USB3+ DisplayPort+ PCIe+ XDomain+
+[    0.343755] ACPI: PM: (supports S0 S4 S5)
+[    0.488625] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.488627] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+[    0.488649] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.488651] usb usb4: Product: xHCI Host Controller
+[    0.488653] usb usb4: Manufacturer: Linux 7.3.6-arch1-2 xhci-hcd
+[    0.488654] usb usb4: SerialNumber: 0000:62:00.4
+[    1.899145] nvme 0000:01:00.0: platform quirk: setting simple suspend
+[    1.899238] nvme nvme0: pci function 0000:01:00.0
+[    1.899252] ACPI: bus type thunderbolt registered
+[    1.920381] nvme nvme0: passthrough uses implicit buffer lengths
+[    1.922428] nvme nvme0: allocated 64 MiB host memory buffer (1 segment).
+[    1.942133] nvme nvme0: 8/0/0 default/read/poll queues
+[    1.956272]  nvme0n1: p1 p2
+[   38.624233] mt7921e 0000:02:00.0: enabling device (0000 -> 0002)
+[   38.686556] mt7921e 0000:02:00.0: ASIC revision: 79610010
+[   38.782375] mt7921e 0000:02:00.0: Loading firmware patch: mediatek/WIFI_MT7961_patch_mcu_1_2_hdr.bin
+[   38.822444] mt7921e 0000:02:00.0: HW/SW Version: 0x8a108a10, Build Time: 20260224110909a
+[   39.084454] mt7921e 0000:02:00.0: WM Firmware Version: ____010000, Build Time: 20260224110949
+[   41.195040] amdgpu: Virtual CRAT table created for CPU
+[   41.195078] amdgpu: Topology: Add CPU node
+[   41.195341] amdgpu 0000:62:00.0: enabling device (0006 -> 0007)
+[   41.195410] amdgpu 0000:62:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x15BF 0x1D05:0x140B 0xC2).
+[   41.195856] amdgpu 0000:62:00.0: register mmio base: 0x78500000
+[   41.195859] amdgpu 0000:62:00.0: register mmio size: 524288
+[   41.201037] amdgpu 0000:62:00.0: detected ip block number 0 <common_v1_0_0> (soc21_common)
+[   41.201046] amdgpu 0000:62:00.0: detected ip block number 1 <gmc_v11_0_0> (gmc_v11_0)
+[   41.201051] amdgpu 0000:62:00.0: detected ip block number 2 <ih_v6_0_0> (ih_v6_0)
+[   41.201054] amdgpu 0000:62:00.0: detected ip block number 3 <psp_v13_0_4> (psp)
+[   41.201059] amdgpu 0000:62:00.0: detected ip block number 4 <smu_v13_0_0> (smu)
+[   41.201064] amdgpu 0000:62:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+[   41.201067] amdgpu 0000:62:00.0: detected ip block number 6 <gfx_v11_0_0> (gfx_v11_0)
+[   41.201071] amdgpu 0000:62:00.0: detected ip block number 7 <sdma_v6_0_0> (sdma_v6_0)
+[   41.201076] amdgpu 0000:62:00.0: detected ip block number 8 <vcn_v4_0_0> (vcn_v4_0)
+[   41.201080] amdgpu 0000:62:00.0: detected ip block number 9 <jpeg_v4_0_0> (jpeg_v4_0)
+[   41.201083] amdgpu 0000:62:00.0: detected ip block number 10 <mes_v11_0_0> (mes_v11_0)
+[   41.201107] amdgpu 0000:62:00.0: Fetched VBIOS from VFCT
+[   41.201114] amdgpu 0000:62:00.0: [drm] ATOM BIOS: 113-PHXGENERIC-001, build: 00058275, ver: 022.012.000.016.000001, 2023/03/28
+[   41.438588] amdgpu 0000:62:00.0: vgaarb: deactivate vga console
+[   41.438593] amdgpu 0000:62:00.0: Trusted Memory Zone (TMZ) feature enabled
+[   41.438647] amdgpu 0000:62:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+[   41.438673] amdgpu 0000:62:00.0: VRAM: 4096M 0x0000008000000000 - 0x00000080FFFFFFFF (4096M used)
+[   41.438676] amdgpu 0000:62:00.0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+[   41.438687] amdgpu 0000:62:00.0: [drm] Detected VRAM RAM=4096M, BAR=4096M
+[   41.438689] amdgpu 0000:62:00.0: [drm] RAM width 128bits DDR5
+[   41.438996] amdgpu 0000:62:00.0:  4096M of VRAM memory ready
+[   41.439002] amdgpu 0000:62:00.0:  13868M of GTT memory ready.
+[   41.439043] amdgpu 0000:62:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+[   41.439607] amdgpu 0000:62:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[   41.440154] amdgpu 0000:62:00.0: [drm] Loading DMUB firmware via PSP: version=0x08006500
+[   41.440549] amdgpu 0000:62:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.24 DEC: 9 VEP: 0 Revision: 55
+[   41.440633] amdgpu 0000:62:00.0: MES: vmid_mask_mmhub 0x0000ff00, vmid_mask_gfxhub 0x0000ff00
+[   41.440635] amdgpu 0000:62:00.0: MES: gfx_hqd_mask 0x00000002, compute_hqd_mask 0x0000000c, sdma_hqd_mask 0x000000fc
+[   41.464640] amdgpu 0000:62:00.0: reserve 0x4a00000 from 0x80f0000000 for PSP TMR
+[   42.129735] amdgpu 0000:62:00.0: RAS: optional ras ta ucode is not available
+[   42.138135] amdgpu 0000:62:00.0: RAP: optional rap ta ucode is not available
+[   42.138139] amdgpu 0000:62:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+[   42.138198] amdgpu 0000:62:00.0: smu driver if version = 0x00000008, smu fw if version = 0x00000008, smu fw program = 4, smu fw version = 0x044c1b00 (76.27.0)
+[   42.166444] amdgpu 0000:62:00.0: SMU is initialized successfully!
+[   42.168390] amdgpu 0000:62:00.0: [drm] Display Core v3.2.392 initialized on DCN 3.1.4
+[   42.168394] amdgpu 0000:62:00.0: [drm] DP-HDMI FRL PCON supported
+[   42.170280] amdgpu 0000:62:00.0: [drm] DMUB hardware initialized: version=0x08006500
+[   42.172656] snd_hda_intel 0000:62:00.1: bound 0000:62:00.0 (ops amdgpu_dm_audio_component_bind_ops [amdgpu])
+[   42.258333] amdgpu 0000:62:00.0: [drm] eDP-1: PSR support 0, DC PSR ver 0, sink PSR ver 4 DPCD caps 0x3a su_y_granularity 4
+[   42.258455] amdgpu 0000:62:00.0: [drm] DP-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258526] amdgpu 0000:62:00.0: [drm] DP-2: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258585] amdgpu 0000:62:00.0: [drm] DP-3: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258649] amdgpu 0000:62:00.0: [drm] DP-4: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258710] amdgpu 0000:62:00.0: [drm] DP-5: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258766] amdgpu 0000:62:00.0: [drm] DP-6: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258824] amdgpu 0000:62:00.0: [drm] DP-7: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.258882] amdgpu 0000:62:00.0: [drm] DP-8: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   42.266406] amdgpu: Virtual CRAT table created for GPU
+[   42.267127] amdgpu: Topology: Add GPU node [0x1002:0x15bf]
+[   42.267144] amdgpu 0000:62:00.0: SE 1, SH per SE 2, CU per SH 6, active_cu_number 12
+[   42.267149] amdgpu 0000:62:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[   42.267152] amdgpu 0000:62:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[   42.267154] amdgpu 0000:62:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[   42.267155] amdgpu 0000:62:00.0: ring comp_1.1.0 uses VM inv eng 6 on hub 0
+[   42.267157] amdgpu 0000:62:00.0: ring comp_1.2.0 uses VM inv eng 7 on hub 0
+[   42.267158] amdgpu 0000:62:00.0: ring comp_1.3.0 uses VM inv eng 8 on hub 0
+[   42.267159] amdgpu 0000:62:00.0: ring comp_1.0.1 uses VM inv eng 9 on hub 0
+[   42.267161] amdgpu 0000:62:00.0: ring comp_1.1.1 uses VM inv eng 10 on hub 0
+[   42.267163] amdgpu 0000:62:00.0: ring comp_1.2.1 uses VM inv eng 11 on hub 0
+[   42.267164] amdgpu 0000:62:00.0: ring comp_1.3.1 uses VM inv eng 12 on hub 0
+[   42.267166] amdgpu 0000:62:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[   42.267167] amdgpu 0000:62:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[   42.267168] amdgpu 0000:62:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[   42.267170] amdgpu 0000:62:00.0: ring mes_kiq_3.1.0 uses VM inv eng 14 on hub 0
+[   42.268673] amdgpu 0000:62:00.0: Runtime PM not available
+[   42.269105] amdgpu 0000:62:00.0: [drm] Using custom brightness curve
+[   42.270243] amdgpu 0000:62:00.0: [drm] Registered 4 planes with drm panic
+[   42.270246] [drm] Initialized amdgpu 3.64.0 for 0000:62:00.0 on minor 1
+[   42.276102] fbcon: amdgpudrmfb (fb0) is primary device
+[   42.972650] amdgpu 0000:62:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+
+================================================================
+=== POST-WAKE Telemetry 2026-12-25 10:48:57 (rtcwake rc=0) ===
+================================================================
+--- POST-WAKE amd_pmc ---
+>>> /sys/kernel/debug/amd_pmc/amd_pmc_idlemask
+SMU idlemask : 0x3ddabe95
+>>> /sys/kernel/debug/amd_pmc/s0ix_stats
+=== S0ix statistics ===
+S0ix Entry Time: 20847776637
+S0ix Exit Time: 21573023768
+Residency Time: 15109315
+>>> /sys/kernel/debug/amd_pmc/smu_fw_info
+
+=== SMU Statistics ===
+Table Version: 3
+Hint Count: 1
+Last S0i3 Status: Success
+Time (in us) to S0i3: 407957
+Time (in us) in S0i3: 15109315
+Time (in us) to resume from S0i3: 114641
+
+=== Active time (in us) ===
+DISPLAY  : 0
+VDD      : 0
+ACP      : 0
+VCN      : 0
+ISP      : 0
+DF       : 0
+USB3_0   : 0
+USB3_1   : 0
+USB3_3   : 0
+USB3_4   : 0
+USB4_0   : 4920182592902266880
+USB4_1   : 0
+MPM      : 1720
+JPEG     : 0
+IPU      : 0
+UMSCH    : 0
+>>> /sys/devices/platform/AMDI0009:00/driver_override
+(null)
+>>> /sys/devices/platform/AMDI0009:00/modalias
+acpi:AMDI0009:PNP0D80:
+>>> /sys/devices/platform/AMDI0009:00/smu_fw_version
+76.27.0
+>>> /sys/devices/platform/AMDI0009:00/smu_program
+4
+>>> /sys/devices/platform/AMDI0009:00/uevent
+DRIVER=amd_pmc
+MODALIAS=acpi:AMDI0009:PNP0D80:
+--- POST-WAKE Power Supply ---
+[/sys/class/power_supply/ADP1] status= cap= energy_now= power_now=
+[/sys/class/power_supply/BAT0] status=Discharging cap=50 energy_now=27460000 power_now=5100000
+[/sys/class/power_supply/ucsi-source-psy-USBC000:001] status=Not charging cap= energy_now= power_now=
+[/sys/class/power_supply/ucsi-source-psy-USBC000:002] status=Not charging cap= energy_now= power_now=
+--- SLEEP/WAKE dmesg delta ---
+[  414.304251] PM: suspend entry (s2idle)
+[  414.304427] Filesystems sync: 0.000 seconds
+[  414.308238] Freezing user space processes
+[  414.309479] Freezing user space processes completed (elapsed 0.001 seconds)
+[  414.309484] OOM killer disabled.
+[  414.309485] Freezing remaining freezable tasks
+[  414.310691] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  414.310703] printk: Suspending console(s) (use no_console_suspend to debug)
+[  414.312592] GFP mask restricted
+[  414.327768] queueing ieee80211 work while going to suspend
+[  414.400097] PM: suspend of devices complete after 87.500 msecs
+[  414.400111] PM: start suspend of devices complete after 89.308 msecs
+[  414.401097] pcieport 0000:00:08.3: quirk: disabling D3cold for suspend
+[  414.401332] Clearing debounce for GPIO #0 during suspend.
+[  414.401349] Disabling GPIO #8 interrupt for suspend.
+[  414.401604] PM: late suspend of devices complete after 1.486 msecs
+[  414.401704] Setting wake for GPIO 8 to enable
+[  414.402157] ACPI: EC: interrupt blocked
+[  414.497247] PM: noirq suspend of devices complete after 95.415 msecs
+[  414.498414] ACPI: \_SB_.PEP_: Successfully transitioned to state screen off
+[  414.498950] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 ms entry
+[  414.499310] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 entry
+[  414.500381] PM: suspend-to-idle
+[  414.500390] amd_pmc: SMU idlemask s0i3: 0x3ffbbeb5
+[  430.131406] Timekeeping suspended for 15.497 seconds
+[  430.131451] PM: Triggering wakeup from IRQ 9
+[  430.131548] ACPI: PM: ACPI fixed event wakeup
+[  430.131555] PM: resume from suspend-to-idle
+[  430.133272] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 exit
+[  430.134020] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 ms exit
+[  430.134370] ACPI: \_SB_.PEP_: Successfully transitioned to state screen on
+[  430.266838] ACPI: EC: interrupt unblocked
+[  430.297980] PM: noirq resume of devices complete after 163.603 msecs
+[  430.298137] Setting wake for GPIO 8 to disable
+[  430.299673] PM: early resume of devices complete after 1.470 msecs
+[  430.299907] pci 0000:00:00.0: enhanced atomics disabled
+[  430.304070] amdgpu 0000:62:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[  430.304124] amdgpu 0000:62:00.0: SMU is resuming...
+[  430.306606] amdgpu 0000:62:00.0: SMU is resumed successfully!
+[  430.307188] bitland-mifs-wmi B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4: PM: dpm_run_callback(): bitland_mifs_wmi_resume [bitland_mifs_wmi] returns -95
+[  430.307199] bitland-mifs-wmi B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4: PM: failed to resume: error -95
+[  430.334328] nvme nvme0: 8/0/0 default/read/poll queues
+[  430.774706] amdgpu 0000:62:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[  430.774713] amdgpu 0000:62:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[  430.774716] amdgpu 0000:62:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[  430.774718] amdgpu 0000:62:00.0: ring comp_1.1.0 uses VM inv eng 6 on hub 0
+[  430.774720] amdgpu 0000:62:00.0: ring comp_1.2.0 uses VM inv eng 7 on hub 0
+[  430.774722] amdgpu 0000:62:00.0: ring comp_1.3.0 uses VM inv eng 8 on hub 0
+[  430.774723] amdgpu 0000:62:00.0: ring comp_1.0.1 uses VM inv eng 9 on hub 0
+[  430.774725] amdgpu 0000:62:00.0: ring comp_1.1.1 uses VM inv eng 10 on hub 0
+[  430.774727] amdgpu 0000:62:00.0: ring comp_1.2.1 uses VM inv eng 11 on hub 0
+[  430.774728] amdgpu 0000:62:00.0: ring comp_1.3.1 uses VM inv eng 12 on hub 0
+[  430.774730] amdgpu 0000:62:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[  430.774732] amdgpu 0000:62:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[  430.774734] amdgpu 0000:62:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[  430.774736] amdgpu 0000:62:00.0: ring mes_kiq_3.1.0 uses VM inv eng 14 on hub 0
+[  430.879536] PM: resume of devices complete after 579.853 msecs
+[  430.879927] GFP mask restored
+[  430.883721] OOM killer enabled.
+[  430.883723] Restarting tasks: Starting
+[  430.884051] Restarting tasks: Done
+[  430.884065] efivarfs: resyncing variable state
+[  430.899801] efivarfs: finished resyncing variable state
+[  430.899902] random: crng reseeded on system resumption
+[  430.900688] PM: suspend exit

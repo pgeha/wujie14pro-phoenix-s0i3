@@ -1,0 +1,54 @@
+=== STEP 5B: ZERO-COPY (VMID15) ACROSS TRUE S0i3 (2026-12-25 22:25:39) ===
+debug.phxfb_zerocopy: 0 -> 1
+--- PRE-SLEEP ZERO-COPY CHECK ---
+debug.phxfb_zerocopy: 1
+debug.phxfb_zc_flips: 0
+debug.phxfb_zc_faults: 0
+0x03a8c: 0x00000000
+0x03ac9: 0x00000000
+debug.phxs0ix_no_rtc_wake: 1 -> 0
+Scheduling RTC wake 12/25/26 22:26:17 (sleeps_before=2 wakes_before=2)
+Sleeping now...
+--- POST-WAKE ZERO-COPY + S0i3 CHECK ---
+debug.phxs0ix_s0i3_status: 1
+debug.phxs0ix_s0i3_last_us: 16965821
+debug.phxs0ix_fch_s0i3_us: 16965821
+debug.phxs0ix_stat: sleeps=3 type=7 cstate=2 halt_ms=17469 loops=1 pm1_sts=0x0400 gpe0_sts=0x0000000a idlemask=0x3fdb3eb5 s0i3=1(16965821us) swdrips=17474680us
+debug.phxs0ix_blockers: none
+debug.phxfb_zerocopy: 1
+debug.phxfb_zc_flips: 0
+debug.phxfb_zc_faults: 0
+debug.phxvcn: 1
+debug.phxmmvm: 1
+debug.phx_pm_busy: 0
+0x05001: 0x00011201
+0x055cc: 0x00010201
+0x055c8: 0x00000110
+0x063d4: 0x00030011
+0x063d9: 0xc000fa00
+0x03a8c: 0x00000000
+0x03ac9: 0x00000000
+0x0f89a: 0x08084000
+results: 4096/4096 correct (out[1]=0x9e3779b8, expected 0x9e3779b8)
+--- edp-on.sh tail ---
+w HUBPREQ0_SURFACE_PITCH       0x03ac7 = 0x00000b3f
+w HUBPREQ0_VMID_SETTINGS_0=0   0x03ac9 = 0x00000000
+w HUBPREQ0_SURFACE_ADDR_HI     0x03acb = 0x00000080
+w HUBPREQ0_SURFACE_ADDR_LO     0x03aca = 0x00000000
+w HDP_FLUSH                    0x00e17 = 0x00000000
+w HUBPREQ0_SURFACE_ADDR_LO_2   0x03aca = 0x00000000
+edpkick: SDPIF0=0x18008007 HUBP_CNTL=0x000f1002 FLIP_CTL=0x04100000 INUSE=0x0_00000000 EARLIEST=0x80_00000000 VRAM[0]=0xff3485be VRAM[1M]=0xff3686bf
+w PANEL_PWRSEQ0_CNTL DIGON+BLON 0x063d4 = 0x00030011
+=== 2026-12-25 22:26:20 edp-on PANEL LIT ON VMID=0 (OTG0=0x00011201 VID0=0x00010201 LINK=0x00000110 CM0=0x00000001 FAULT=0x00000000) ===
+debug.phxfb_zerocopy: 0 -> 1
+--- phxs0ixd.log tail ---
+cmd at 0x2c0: 0000000000000148 0000000000000000 0000000000000000 0000000000000000
+w INBOX1_WPTR                  0x03696 = 0x00000300
+rptr 0x300 after 1 polls (consumed); reply words: 0000000000000148 0000000000000000
+cmd at 0x300: 0000000804000348 0000000000000000 0000000000000000 0000000000000000
+w INBOX1_WPTR                  0x03696 = 0x00000340
+rptr 0x340 after 1 polls (consumed); reply words: 0000000804000348 0000000000000000
+edpsuspend: done (SCRATCH0=0x00000003 OTG0=0x00001200 VID0=0x00100200 PWRSEQ0=0x00030000)
+[2026-12-25 22:25:43] willSleep(s0i3): edpsuspend rc=0, calling IOAllowPowerChange
+[2026-12-25 22:26:17] darkWake(stay): sleeps=2->3 w0=0x00000000 pm1=0x0400 gpe0=0x0000000a lid_open=1 -> keeping screen off
+[2026-12-25 22:26:18] poweredOn(s0i3): gpu_wakes=2->3 (waited=0ms) s0i3=1 last_us=16965821 wf=191 stage=1 -> running edp-on.sh

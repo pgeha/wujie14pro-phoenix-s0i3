@@ -1,0 +1,462 @@
+=== BATTERY & POWER ===
+capacity = 51
+energy_full = 55180000
+energy_now = 28340000
+power_now = 22080000
+status = Charging
+voltage_now = 16380000
+
+=== AMD-PMC TABLE (from amd-pmc.ko) ===
+
+/tmp/amd-pmc.ko:     file format elf64-x86-64
+
+Contents of section .rodata:
+ 0000 feffffff deffffff e7ffffff deffffff  ................
+ 0010 deffffff edffffff f2ffffff fbffffff  ................
+ 0020 e4ffffff 00000000 00000000 00000000  ................
+ 0030 616d645f 706d635f 7365745f 6370755f  amd_pmc_set_cpu_
+ 0040 696e666f 00000000 00000000 00000000  info............
+ 0050 00000000 00000000 00000000 00000000  ................
+ 0060 00000000 00000000 00000000 00000000  ................
+ 0070 00000000 00000000 fc000000 00000000  ................
+ 0080 00000000 00000000 00000000 00000000  ................
+ 0090 00000000 00000000 00000000 00000000  ................
+ 00a0 00000000 00000000 00000000 00000000  ................
+ 00b0 00000000 00000000 ff000000 00000000  ................
+ 00c0 00000000 00000000 00000000 00000000  ................
+ 00d0 616d645f 706d635f 70726f62 65000000  amd_pmc_probe...
+ 00e0 00000000 00000000 00000000 00000000  ................
+ 00f0 00000000 00000000 7c030000 00000000  ........|.......
+ 0100 00000000 00000000 00000000 00000000  ................
+ 0110 00000000 00000000 00000000 00000000  ................
+ 0120 00000000 00000000 00000000 00000000  ................
+ 0130 00000000 00000000 84030000 00000000  ................
+ 0140 00000000 00000000 00000000 00000000  ................
+ 0150 00000000 00000000 00000000 00000000  ................
+ 0160 00000000 00000000 00000000 00000000  ................
+ 0170 00000000 00000000 9b030000 00000000  ................
+ 0180 00000000 00000000 00000000 00000000  ................
+ 0190 00000000 00000000 00000000 00000000  ................
+ 01a0 00000000 00000000 00000000 00000000  ................
+ 01b0 00000000 00000000 a9030000 00000000  ................
+ 01c0 00000000 00000000 00000000 00000000  ................
+ 01d0 616d645f 706d635f 76657269 66795f63  amd_pmc_verify_c
+ 01e0 7a6e5f72 74630000 00000000 00000000  zn_rtc..........
+ 01f0 00000000 00000000 00000000 00000000  ................
+ 0200 00000000 00000000 00000000 00000000  ................
+ 0210 00000000 00000000 bb020000 00000000  ................
+ 0220 00000000 00000000 00000000 00000000  ................
+ 0230 616d645f 706d635f 73326964 6c655f70  amd_pmc_s2idle_p
+ 0240 72657061 72650000 00000000 00000000  repare..........
+ 0250 00000000 00000000 00000000 00000000  ................
+ 0260 00000000 00000000 00000000 00000000  ................
+ 0270 00000000 00000000 05030000 00000000  ................
+ 0280 00000000 00000000 00000000 00000000  ................
+ 0290 00000000 00000000 00000000 00000000  ................
+ 02a0 00000000 00000000 00000000 00000000  ................
+ 02b0 00000000 00000000 0c030000 00000000  ................
+ 02c0 00000000 00000000 00000000 00000000  ................
+ 02d0 00000000 00000000 00000000 00000000  ................
+ 02e0 00000000 00000000 00000000 00000000  ................
+ 02f0 00000000 00000000 12030000 00000000  ................
+ 0300 00000000 00000000 00000000 00000000  ................
+ 0310 616d645f 706d635f 69646c65 6d61736b  amd_pmc_idlemask
+ 0320 5f726561 64000000 00000000 00000000  _read...........
+ 0330 00000000 00000000 00000000 00000000  ................
+ 0340 00000000 00000000 00000000 00000000  ................
+ 0350 00000000 00000000 ee010000 00000000  ................
+ 0360 00000000 00000000 00000000 00000000  ................
+ 0370 616d645f 706d635f 77616e74 5f737573  amd_pmc_want_sus
+ 0380 70656e64 5f64656c 61790000 00000000  pend_delay......
+ 0390 00000000 00000000 00000000 00000000  ................
+ 03a0 00000000 00000000 00000000 00000000  ................
+ 03b0 00000000 00000000 e3020000 00000000  ................
+ 03c0 00000000 00000000 00000000 00000000  ................
+ 03d0 00000000 00000000 00000000 00000000  ................
+ 03e0 00000000 00000000 00000000 00000000  ................
+ 03f0 00000000 00000000 e7020000 00000000  ................
+ 0400 00000000 00000000 00000000 00000000  ................
+ 0410 00000000 00000000 00000000 00000000  ................
+ 0420 00000000 00000000 00000000 00000000  ................
+ 0430 00000000 00000000 ea020000 00000000  ................
+ 0440 00000000 00000000 00000000 00000000  ................
+ 0450 616d645f 706d635f 73326964 6c655f63  amd_pmc_s2idle_c
+ 0460 6865636b 00000000 00000000 00000000  heck............
+ 0470 00000000 00000000 00000000 00000000  ................
+ 0480 00000000 00000000 00000000 00000000  ................
+ 0490 00000000 00000000 23030000 00000000  ........#.......
+ 04a0 00000000 00000000 00000000 00000000  ................
+ 04b0 616d645f 706d635f 73657475 705f736d  amd_pmc_setup_sm
+
+--- strings ---
+SMU response timed out
+SMU not ready. err: 0x%x
+SMU cmd unknown. err: 0x%x
+SMU cmd failed. err: 0x%x
+failed to talk to SMU
+SMU idlemask : 0x%x
+=== SMU Statistics ===
+SMU idlemask s0i3: 0x%x
+DISPLAY
+USB3_0
+USB3_1
+USB3_2
+USB3_3
+USB3_4
+USB4_0
+USB4_1
+VCN_0
+VCN_1
+USB4_RT0
+USB4_RT1
+LSOCV
+USB_HC0
+eUSB_HC0
+USB4-RT2
+SMU program %u version is %u.%u.%u
+7amd_pmc: SMU idlemask s0i3: 0x%x
+amd_pmc: SMU idlemask s0i3: 0x%x
+SMU debugging info not supported on this platform
+S2D_PHYS_ADDR_LOW
+S2D_PHYS_ADDR_HIGH
+
+--- nm/readelf ---
+00000000000000b0 t __pfx_amd_pmc_idlemask_open
+0000000000000cf0 t __pfx_amd_pmc_idlemask_show
+00000000000000f0 t __pfx_s0ix_stats_open
+0000000000000170 t __pfx_s0ix_stats_show
+0000000000000a80 r amd_pmc_idlemask_fops
+00000000000000c0 t amd_pmc_idlemask_open
+0000000000000d00 t amd_pmc_idlemask_show
+0000000000000ba0 r s0ix_stats_fops
+0000000000000100 t s0ix_stats_open
+0000000000000180 t s0ix_stats_show
+00000000000011e0 r soc15_ip_blk
+0000000000001340 r soc15_ip_blk_v2
+00000000000014e0 r soc15_ip_blk_v3
+
+
+=== DMESG AMDGPU / AMD_PMC ===
+[    0.091217] AMD-Vi: Force device table to maximum size
+[    0.128725] pid_max: default: 32768 minimum: 301
+[   31.713791] amdgpu: Virtual CRAT table created for CPU
+[   31.713817] amdgpu: Topology: Add CPU node
+[   31.714089] amdgpu 0000:62:00.0: enabling device (0006 -> 0007)
+[   31.714194] amdgpu 0000:62:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x15BF 0x1D05:0x140B 0xC2).
+[   31.714386] amdgpu 0000:62:00.0: register mmio base: 0x78500000
+[   31.714389] amdgpu 0000:62:00.0: register mmio size: 524288
+[   31.718777] amdgpu 0000:62:00.0: detected ip block number 0 <common_v1_0_0> (soc21_common)
+[   31.718782] amdgpu 0000:62:00.0: detected ip block number 1 <gmc_v11_0_0> (gmc_v11_0)
+[   31.718784] amdgpu 0000:62:00.0: detected ip block number 2 <ih_v6_0_0> (ih_v6_0)
+[   31.718787] amdgpu 0000:62:00.0: detected ip block number 3 <psp_v13_0_4> (psp)
+[   31.718789] amdgpu 0000:62:00.0: detected ip block number 4 <smu_v13_0_0> (smu)
+[   31.718791] amdgpu 0000:62:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+[   31.718793] amdgpu 0000:62:00.0: detected ip block number 6 <gfx_v11_0_0> (gfx_v11_0)
+[   31.718796] amdgpu 0000:62:00.0: detected ip block number 7 <sdma_v6_0_0> (sdma_v6_0)
+[   31.718798] amdgpu 0000:62:00.0: detected ip block number 8 <vcn_v4_0_0> (vcn_v4_0)
+[   31.718800] amdgpu 0000:62:00.0: detected ip block number 9 <jpeg_v4_0_0> (jpeg_v4_0)
+[   31.718802] amdgpu 0000:62:00.0: detected ip block number 10 <mes_v11_0_0> (mes_v11_0)
+[   31.718823] amdgpu 0000:62:00.0: Fetched VBIOS from VFCT
+[   31.718827] amdgpu 0000:62:00.0: [drm] ATOM BIOS: 113-PHXGENERIC-001, build: 00058275, ver: 022.012.000.016.000001, 2023/03/28
+[   32.155579] amdgpu 0000:62:00.0: vgaarb: deactivate vga console
+[   32.155585] amdgpu 0000:62:00.0: Trusted Memory Zone (TMZ) feature enabled
+[   32.155636] amdgpu 0000:62:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+[   32.155663] amdgpu 0000:62:00.0: VRAM: 4096M 0x0000008000000000 - 0x00000080FFFFFFFF (4096M used)
+[   32.155667] amdgpu 0000:62:00.0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+[   32.155683] amdgpu 0000:62:00.0: [drm] Detected VRAM RAM=4096M, BAR=4096M
+[   32.155686] amdgpu 0000:62:00.0: [drm] RAM width 128bits DDR5
+[   32.155942] amdgpu 0000:62:00.0:  4096M of VRAM memory ready
+[   32.155945] amdgpu 0000:62:00.0:  13868M of GTT memory ready.
+[   32.155967] amdgpu 0000:62:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+[   32.156490] amdgpu 0000:62:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[   32.156953] amdgpu 0000:62:00.0: [drm] Loading DMUB firmware via PSP: version=0x08006500
+[   32.157372] amdgpu 0000:62:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.24 DEC: 9 VEP: 0 Revision: 55
+[   32.157474] amdgpu 0000:62:00.0: MES: vmid_mask_mmhub 0x0000ff00, vmid_mask_gfxhub 0x0000ff00
+[   32.157476] amdgpu 0000:62:00.0: MES: gfx_hqd_mask 0x00000002, compute_hqd_mask 0x0000000c, sdma_hqd_mask 0x000000fc
+[   32.181740] amdgpu 0000:62:00.0: reserve 0x4a00000 from 0x80f0000000 for PSP TMR
+[   32.852095] amdgpu 0000:62:00.0: RAS: optional ras ta ucode is not available
+[   32.860345] amdgpu 0000:62:00.0: RAP: optional rap ta ucode is not available
+[   32.860350] amdgpu 0000:62:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+[   32.860542] amdgpu 0000:62:00.0: smu driver if version = 0x00000008, smu fw if version = 0x00000008, smu fw program = 4, smu fw version = 0x044c1b00 (76.27.0)
+[   32.887943] amdgpu 0000:62:00.0: SMU is initialized successfully!
+[   32.890420] amdgpu 0000:62:00.0: [drm] Display Core v3.2.392 initialized on DCN 3.1.4
+[   32.890424] amdgpu 0000:62:00.0: [drm] DP-HDMI FRL PCON supported
+[   32.892530] amdgpu 0000:62:00.0: [drm] DMUB hardware initialized: version=0x08006500
+[   32.894936] snd_hda_intel 0000:62:00.1: bound 0000:62:00.0 (ops amdgpu_dm_audio_component_bind_ops [amdgpu])
+[   32.978335] amdgpu 0000:62:00.0: [drm] eDP-1: PSR support 0, DC PSR ver 0, sink PSR ver 4 DPCD caps 0x3a su_y_granularity 4
+[   32.978431] amdgpu 0000:62:00.0: [drm] DP-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978480] amdgpu 0000:62:00.0: [drm] DP-2: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978524] amdgpu 0000:62:00.0: [drm] DP-3: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978569] amdgpu 0000:62:00.0: [drm] DP-4: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978610] amdgpu 0000:62:00.0: [drm] DP-5: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978650] amdgpu 0000:62:00.0: [drm] DP-6: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978703] amdgpu 0000:62:00.0: [drm] DP-7: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.978743] amdgpu 0000:62:00.0: [drm] DP-8: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[   32.985946] amdgpu: Virtual CRAT table created for GPU
+[   32.986110] amdgpu: Topology: Add GPU node [0x1002:0x15bf]
+[   32.986125] amdgpu 0000:62:00.0: SE 1, SH per SE 2, CU per SH 6, active_cu_number 12
+[   32.986130] amdgpu 0000:62:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[   32.986132] amdgpu 0000:62:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[   32.986134] amdgpu 0000:62:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[   32.986135] amdgpu 0000:62:00.0: ring comp_1.1.0 uses VM inv eng 6 on hub 0
+[   32.986137] amdgpu 0000:62:00.0: ring comp_1.2.0 uses VM inv eng 7 on hub 0
+[   32.986138] amdgpu 0000:62:00.0: ring comp_1.3.0 uses VM inv eng 8 on hub 0
+[   32.986140] amdgpu 0000:62:00.0: ring comp_1.0.1 uses VM inv eng 9 on hub 0
+[   32.986141] amdgpu 0000:62:00.0: ring comp_1.1.1 uses VM inv eng 10 on hub 0
+[   32.986143] amdgpu 0000:62:00.0: ring comp_1.2.1 uses VM inv eng 11 on hub 0
+[   32.986144] amdgpu 0000:62:00.0: ring comp_1.3.1 uses VM inv eng 12 on hub 0
+[   32.986145] amdgpu 0000:62:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[   32.986147] amdgpu 0000:62:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[   32.986148] amdgpu 0000:62:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[   32.986149] amdgpu 0000:62:00.0: ring mes_kiq_3.1.0 uses VM inv eng 14 on hub 0
+[   32.987415] amdgpu 0000:62:00.0: Runtime PM not available
+[   32.987783] amdgpu 0000:62:00.0: [drm] Using custom brightness curve
+[   32.988619] amdgpu 0000:62:00.0: [drm] Registered 4 planes with drm panic
+[   32.988622] [drm] Initialized amdgpu 3.64.0 for 0000:62:00.0 on minor 1
+[   32.994804] fbcon: amdgpudrmfb (fb0) is primary device
+[   33.697315] amdgpu 0000:62:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+[  196.234116] amd_pmc AMDI0009:00: Last suspend didn't reach deepest state
+[  196.412472] amdgpu 0000:62:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[  196.412590] amdgpu 0000:62:00.0: SMU is resuming...
+[  196.412874] amdgpu 0000:62:00.0: SMU is resumed successfully!
+[  196.830025] amdgpu 0000:62:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[  196.830033] amdgpu 0000:62:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[  196.830035] amdgpu 0000:62:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[  196.830037] amdgpu 0000:62:00.0: ring comp_1.1.0 uses VM inv eng 6 on hub 0
+[  196.830039] amdgpu 0000:62:00.0: ring comp_1.2.0 uses VM inv eng 7 on hub 0
+[  196.830041] amdgpu 0000:62:00.0: ring comp_1.3.0 uses VM inv eng 8 on hub 0
+[  196.830042] amdgpu 0000:62:00.0: ring comp_1.0.1 uses VM inv eng 9 on hub 0
+[  196.830044] amdgpu 0000:62:00.0: ring comp_1.1.1 uses VM inv eng 10 on hub 0
+[  196.830046] amdgpu 0000:62:00.0: ring comp_1.2.1 uses VM inv eng 11 on hub 0
+[  196.830047] amdgpu 0000:62:00.0: ring comp_1.3.1 uses VM inv eng 12 on hub 0
+[  196.830049] amdgpu 0000:62:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[  196.830051] amdgpu 0000:62:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[  196.830053] amdgpu 0000:62:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[  196.830055] amdgpu 0000:62:00.0: ring mes_kiq_3.1.0 uses VM inv eng 14 on hub 0
+[  221.778024] WARNING: drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:941 at amdgpu_gfx_do_off_ctrl.part.0+0xa4/0x130 [amdgpu], CPU#14: python3/2181
+[  221.778354] Modules linked in: qrtr ccm algif_aead des_generic libdes algif_skcipher md4 algif_hash af_alg snd_ctl_led snd_soc_dmic snd_ps_pdm_dma snd_soc_ps_mach snd_sof_amd_acp7x snd_sof_amd_acp70 snd_sof_amd_acp63 snd_sof_amd_vangogh snd_sof_amd_rembrandt snd_sof_amd_renoir snd_sof_amd_acp snd_sof_pci snd_sof_xtensa_dsp snd_sof snd_sof_utils snd_pci_acp7x snd_pci_ps snd_soc_acpi_amd_match snd_amd_sdw_acpi soundwire_amd soundwire_generic_allocation soundwire_bus snd_soc_sdca snd_soc_core snd_compress ac97_bus snd_pcm_dmaengine amdgpu amdxdna amd_atl snd_hda_codec_conexant snd_hda_codec_atihdmi snd_acp_pci snd_amd_acpi_mach uvcvideo snd_acp_legacy_common snd_hda_codec_hdmi snd_hda_codec_generic intel_rapl_msr intel_rapl_common mt7921e snd_hda_intel joydev btusb snd_pci_acp6x videobuf2_vmalloc mt7921_common mousedev snd_hda_codec btmtk uvc mt792x_lib snd_hda_core ucsi_acpi snd_intel_dspcfg amdxcp mt76_connac_lib snd_intel_sdw_acpi drm_panel_backlight_quirks btrtl drm_buddy snd_hwdep videobuf2_memops drm_ttm_helper
+[  221.778435]  mt76 ttm amd_pmf videobuf2_v4l2 snd_pcm drm_exec amdtee snd_pci_acp5x kvm_amd videobuf2_common drm_suballoc_helper btbcm hid_multitouch typec_ucsi snd_timer roles i2c_algo_bit btintel mac80211 videodev snd drm_display_helper amd_sfh gpu_sched cec mc libarc4 spd5118 kvm cfg80211 soundcore snd_rn_pci_acp3x bluetooth typec i2c_hid_acpi tee irqbypass snd_acp_config sp5100_tco rfkill pcspkr redmi_wmi i2c_hid k10temp snd_soc_acpi i2c_piix4 wmi_bmof amd_pmc bitland_mifs_wmi snd_pci_acp3x rapl sparse_keymap i2c_smbus ccp mac_hid tun dm_mod pkcs8_key_parser overlay squashfs loop vfat fat nvme aesni_intel gf128mul nvme_core uas thunderbolt serio_raw usb_storage nvme_keyring video nvme_auth wmi
+[  221.778517] RIP: 0010:amdgpu_gfx_do_off_ctrl.part.0+0xa4/0x130 [amdgpu]
+[  221.778858]  amdgpu_debugfs_gfxoff_write+0x90/0x150 [amdgpu f38316b67f39c65def80c4266347221964c17256]
+[  231.558093] amdgpu 0000:62:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[  231.558129] amdgpu 0000:62:00.0: SMU is resuming...
+[  231.560312] amdgpu 0000:62:00.0: SMU is resumed successfully!
+[  232.059896] amdgpu 0000:62:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[  232.059903] amdgpu 0000:62:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[  232.059905] amdgpu 0000:62:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[  232.059907] amdgpu 0000:62:00.0: ring comp_1.1.0 uses VM inv eng 6 on hub 0
+[  232.059909] amdgpu 0000:62:00.0: ring comp_1.2.0 uses VM inv eng 7 on hub 0
+[  232.059911] amdgpu 0000:62:00.0: ring comp_1.3.0 uses VM inv eng 8 on hub 0
+[  232.059913] amdgpu 0000:62:00.0: ring comp_1.0.1 uses VM inv eng 9 on hub 0
+[  232.059915] amdgpu 0000:62:00.0: ring comp_1.1.1 uses VM inv eng 10 on hub 0
+[  232.059917] amdgpu 0000:62:00.0: ring comp_1.2.1 uses VM inv eng 11 on hub 0
+[  232.059918] amdgpu 0000:62:00.0: ring comp_1.3.1 uses VM inv eng 12 on hub 0
+[  232.059920] amdgpu 0000:62:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[  232.059922] amdgpu 0000:62:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[  232.059924] amdgpu 0000:62:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[  232.059926] amdgpu 0000:62:00.0: ring mes_kiq_3.1.0 uses VM inv eng 14 on hub 0
+
+
+=== DEBUGFS FILES ===
+DP-1 DP-2 DP-3 DP-4 DP-5 DP-6 DP-7 DP-8 Writeback-1 amdgpu_benchmark amdgpu_compute_sched_mask amdgpu_discovery amdgpu_dm_capabilities amdgpu_dm_dcc_en amdgpu_dm_disable_hpd amdgpu_dm_dmcub_trace_event_en amdgpu_dm_dmub_fw_state amdgpu_dm_dmub_trace_mask amdgpu_dm_dmub_tracebuffer amdgpu_dm_dp_ignore_cable_id amdgpu_dm_dp_set_mst_en_for_sst amdgpu_dm_dtn_log amdgpu_dm_force_timing_sync amdgpu_dm_skip_detection_link_training amdgpu_dm_trigger_hpd_mst amdgpu_dm_visual_confirm amdgpu_error_comp_1.0.0 amdgpu_error_comp_1.0.1 amdgpu_error_comp_1.1.0 amdgpu_error_comp_1.1.1 amdgpu_error_comp_1.2.0 amdgpu_error_comp_1.2.1 amdgpu_error_comp_1.3.0 amdgpu_error_comp_1.3.1 amdgpu_error_gfx_0.0.0 amdgpu_error_gfx_0.1.0 amdgpu_error_jpeg_dec amdgpu_error_mes_3.0.0 amdgpu_error_mes_kiq_3.1.0 amdgpu_error_sdma0 amdgpu_error_vcn_unified_0 amdgpu_evict_gtt amdgpu_evict_vram amdgpu_fence_info amdgpu_firmware_info amdgpu_force_sclk amdgpu_gca_config amdgpu_gds_mm amdgpu_gem_info amdgpu_gfx_sched_mask amdgpu_gfxoff amdgpu_gfxoff_count amdgpu_gfxoff_residency amdgpu_gfxoff_status amdgpu_gpr amdgpu_gprwave amdgpu_gpu_recover amdgpu_gtt_mm amdgpu_gws_mm amdgpu_iomem amdgpu_mqd_comp_1.0.0 amdgpu_mqd_comp_1.0.1 amdgpu_mqd_comp_1.1.0 amdgpu_mqd_comp_1.1.1 amdgpu_mqd_comp_1.2.0 amdgpu_mqd_comp_1.2.1 amdgpu_mqd_comp_1.3.0 amdgpu_mqd_comp_1.3.1 amdgpu_mqd_gfx_0.0.0 amdgpu_mqd_gfx_0.1.0 amdgpu_mqd_mes_3.0.0 amdgpu_mqd_mes_kiq_3.1.0 amdgpu_mst_topology amdgpu_oa_mm amdgpu_pm_info amdgpu_preempt_ib amdgpu_regs amdgpu_regs2 amdgpu_regs_didt amdgpu_regs_pcie amdgpu_regs_pcie64 amdgpu_regs_smc amdgpu_ring_comp_1.0.0 amdgpu_ring_comp_1.0.1 amdgpu_ring_comp_1.1.0 amdgpu_ring_comp_1.1.1 amdgpu_ring_comp_1.2.0 amdgpu_ring_comp_1.2.1 amdgpu_ring_comp_1.3.0 amdgpu_ring_comp_1.3.1 amdgpu_ring_gfx_0.0.0 amdgpu_ring_gfx_0.1.0 amdgpu_ring_jpeg_dec amdgpu_ring_mes_3.0.0 amdgpu_ring_mes_kiq_3.1.0 amdgpu_ring_sdma0 amdgpu_ring_vcn_unified_0 amdgpu_sa_info amdgpu_sensors amdgpu_smu_debug amdgpu_test_ib amdgpu_vbios amdgpu_vm_info amdgpu_vram amdgpu_vram_mm amdgpu_wave clients crtc-0 crtc-1 crtc-2 crtc-3 eDP-1 encoder-0 encoder-1 encoder-10 encoder-11 encoder-12 encoder-13 encoder-2 encoder-3 encoder-4 encoder-5 encoder-6 encoder-7 encoder-8 encoder-9 framebuffer gem_names internal_clients name psp_spirom_dump state ta_if ttm_page_pool unique_id unitid
+
+GFXOFF orig = 1
+
+=== REGS IMU 0xe000..0xe0ff (0x0e000..0x0e0ff) ===
+  0x0e03f = 0x8000001f
+  0x0e043 = 0x00000002
+  0x0e04a = 0x000000a0
+  0x0e04b = 0x00000027
+  0x0e053 = 0x00000002
+  0x0e054 = 0x00000002
+  0x0e059 = 0x00d7005b
+  0x0e05a = 0x0003b708
+  0x0e05c = 0x00000080
+  0x0e068 = 0x0b012500
+  0x0e069 = 0xf000f000
+  0x0e072 = 0x00000002
+  0x0e073 = 0x0000003b
+  0x0e078 = 0xbec7675a
+  0x0e079 = 0x00000008
+  0x0e07a = 0xa400b5b5
+  0x0e07b = 0x00000005
+  0x0e07c = 0xbec57c98
+  0x0e07d = 0x00000008
+  0x0e07f = 0x01000000
+  0x0e080 = 0x0001000c
+  0x0e083 = 0x1c1d1e1f
+  0x0e084 = 0x18191a1b
+  0x0e085 = 0x14151617
+  0x0e086 = 0x10111213
+  0x0e087 = 0x0c0d0e0f
+  0x0e088 = 0x08090a0b
+  0x0e089 = 0x04050607
+  0x0e08a = 0x00010203
+  0x0e08c = 0x00000001
+  0x0e08d = 0x00000010
+  0x0e08e = 0x00000010
+  0x0e08f = 0x00000010
+  0x0e091 = 0x80000000
+  0x0e095 = 0x800000a8
+  0x0e096 = 0x00000280
+  0x0e09c = 0x00000001
+  0x0e09d = 0x20680003
+  0x0e0a0 = 0x00000002
+  0x0e0a2 = 0x00000001
+  0x0e0a8 = 0x0000c002
+  0x0e0a9 = 0x0005fe40
+  0x0e0aa = 0x000a651a
+  0x0e0ac = 0x80780002
+  0x0e0ae = 0xe00028d8
+  0x0e0af = 0x00008000
+  0x0e0b1 = 0x00003600
+  0x0e0b2 = 0x0003ea00
+  0x0e0b5 = 0x400034cc
+  0x0e0b6 = 0x00000008
+  0x0e0b7 = 0x00000003
+  0x0e0b8 = 0x00000001
+  0x0e0b9 = 0x00000001
+  0x0e0ba = 0x00000001
+  0x0e0bb = 0x00000001
+  0x0e0bc = 0x0000001f
+  0x0e0bd = 0x00000005
+  0x0e0be = 0x00000011
+  0x0e0bf = 0x0000027f
+  0x0e0e0 = 0x00000040
+  0x0e0e3 = 0x0055cafe
+  0x0e0fc = 0x0000163c
+  0x0e0ff = 0x00000001
+  (total non-zero/non-ff: 63)
+
+=== REGS GRBM_CG 0x2000..0x21ff (0x02000..0x021ff) ===
+  0x02000 = 0x00000030
+  0x02001 = 0x00000020
+  0x02002 = 0x0000000c
+  0x02003 = 0x000000f0
+  0x02004 = 0x0000302c
+  0x02005 = 0x00000006
+  0x0200c = 0x00000402
+  0x0200d = 0x00000030
+  0x02015 = 0xc01c01fd
+  0x02016 = 0x80008018
+  0x02017 = 0x00020000
+  0x0201b = 0x0003ffff
+  0x02023 = 0x00011000
+  0x02026 = 0x0000286d
+  0x02027 = 0x000028c6
+  0x02028 = 0x0000300c
+  0x0203a = 0x00000002
+  0x0203b = 0x00000002
+  0x02040 = 0xec89e51e
+  0x02041 = 0xe771759e
+  0x02042 = 0xfa6e7552
+  0x02043 = 0x5d116b30
+  0x02044 = 0x5edfd14f
+  0x02045 = 0x7607deef
+  0x02046 = 0x89bdacf4
+  0x02047 = 0x5c7e9ffe
+  0x02048 = 0x00000002
+  0x02049 = 0x00000002
+  0x0204a = 0x00000002
+  0x0204b = 0x00000002
+  0x0208e = 0xdef0def0
+  0x02090 = 0x8000016a
+  0x02092 = 0x00000002
+  0x020a7 = 0x00000002
+  0x021a1 = 0xc0001700
+  0x021a2 = 0xc0001700
+  0x021a3 = 0x000c0c0c
+  0x021a5 = 0x00000151
+  0x021a6 = 0x000002d7
+  0x021a8 = 0x0000045b
+  0x021b8 = 0x10000000
+  0x021bf = 0x00000500
+  0x021c2 = 0x00400000
+  0x021d5 = 0x06008010
+  0x021d6 = 0x000380a0
+  0x021d7 = 0x00804000
+  0x021d9 = 0x00008040
+  0x021da = 0x02000080
+  0x021db = 0x00000200
+  0x021dc = 0x01000200
+  0x021dd = 0x00000200
+  0x021e1 = 0x02400240
+  0x021e2 = 0x05000500
+  0x021e5 = 0x014c014c
+  0x021ec = 0x00050120
+  0x021ed = 0x09000900
+  0x021f7 = 0x00180000
+  (total non-zero/non-ff: 57)
+
+=== REGS GC_CG 0xce00..0xce5f (0x0ce00..0x0ce5f) ===
+  0x0ce00 = 0xf37fff7f
+  0x0ce01 = 0x0402002f
+  0x0ce03 = 0xfffffff3
+  0x0ce04 = 0x00000007
+  0x0ce05 = 0x00000010
+  0x0ce07 = 0x42108421
+  0x0ce08 = 0x190f1008
+  0x0ce0b = 0x00007a00
+  0x0ce0c = 0x00f00188
+  0x0ce15 = 0x00000001
+  0x0ce17 = 0x04000007
+  0x0ce18 = 0x00c800c8
+  0x0ce21 = 0xfffffff3
+  0x0ce22 = 0x00000007
+  0x0ce24 = 0x00068002
+  0x0ce42 = 0x000000cf
+  0x0ce43 = 0x00000007
+  (total non-zero/non-ff: 17)
+
+=== REGS MP1_SMU 0x16280..0x162bf (0x16280..0x162bf) ===
+  0x16282 = 0x0000001a
+  0x16283 = 0x00000015
+  0x16284 = 0x00000003
+  0x16286 = 0x00000015
+  0x16293 = 0x00000500
+  0x16294 = 0x03200320
+  0x16296 = 0x086dfc38
+  0x16298 = 0x00000001
+  0x1629a = 0x00000001
+  0x1629b = 0x00000001
+  0x1629c = 0x00000001
+  0x1629d = 0x00000001
+  0x1629e = 0x00000001
+  0x162a0 = 0x00000001
+  0x162a1 = 0x00000001
+  0x162a9 = 0x00000001
+  0x162aa = 0x20200af0
+  0x162ab = 0x00000001
+  (total non-zero/non-ff: 18)
+
+=== REGS SMUIO_PWR 0x1a680..0x1a720 (0x1a680..0x1a720) ===
+  0x1a6c0 = 0x05391b00
+  0x1a6c1 = 0x00000800
+  0x1a6c3 = 0x08010000
+  0x1a6c7 = 0x07e090c0
+  0x1a6c8 = 0x000090c0
+  0x1a6ca = 0x00000005
+  0x1a6cb = 0x00000002
+  0x1a6cd = 0x000c0200
+  0x1a6ce = 0x00000208
+  0x1a6cf = 0x40141fe8
+  0x1a6d0 = 0x00600000
+  0x1a6d2 = 0x000003ff
+  0x1a6d3 = 0x60f50feb
+  0x1a700 = 0x00080e01
+  0x1a701 = 0x00000003
+  0x1a702 = 0x80130009
+  0x1a704 = 0x00000090
+  0x1a707 = 0x0000010f
+  0x1a708 = 0x3ffffffc
+  0x1a709 = 0x000e0000
+  0x1a70f = 0x000012d5
+  0x1a711 = 0x60f50feb
+  0x1a713 = 0x0000000f
+  0x1a718 = 0x00000001
+  0x1a719 = 0x00000005
+  0x1a71d = 0x00140208
+  0x1a71e = 0x00003fe0
+  0x1a720 = 0x0000000c
+  (total non-zero/non-ff: 28)
+GFXOFF restored = 0

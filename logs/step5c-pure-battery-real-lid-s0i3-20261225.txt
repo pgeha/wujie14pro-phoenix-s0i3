@@ -1,0 +1,30 @@
+=== REAL PURE-BATTERY PHYSICAL LID-CLOSE/OPEN S0i3 TELEMETRY (2026-12-25 22:31:43) ===
+ExternalConnected = No, IsCharging = No (Voltage=17472 mV, CurrentCapacity=55350/56020, SoC=98%, InstantAmperage=-240 mA -> 4.19 W lit desktop)
+debug.phxs0ix_sleeps: 4
+debug.phxs0ix_s0i3_status: 1
+debug.phxs0ix_s0i3_last_us: 136527284 (136.53 s / 137.01 s = 99.65% hardware S0i3 residency!)
+debug.phxs0ix_fch_s0i3_us: 136527283
+debug.phxs0ix_stat: sleeps=4 type=7 cstate=2 halt_ms=137013 loops=1 pm1_sts=0x0000 gpe0_sts=0x0000020a idlemask=0x3fdbbeb5 s0i3=1(136527284us) swdrips=137025844us
+debug.phxs0ix_blockers: none
+debug.phxs0ix_gpio_diag: g0_q=0x08150b00 g0_w=0x28153b00 n=1 wp0=0x28153b00
+debug.phx_deep_idle_wakes: 4
+debug.phx_pm_busy: 1
+debug.phxvcn: 1
+debug.phxmmvm: 1
+debug.phxfb_zerocopy: 1
+debug.phxfb_zc_faults: 0
+0x05001: 0x00011201
+0x055cc: 0x00010201
+0x055c8: 0x00000110
+0x063d4: 0x00030011
+0x063d9: 0xc000fa00
+0x03a8c: 0x00000000
+0x0f89a: 0x08084000
+0x01285: 0x46deed57
+mtlprobe: results: 4096/4096 correct (out[1]=0x9e3779b8, expected 0x9e3779b8)
+phxs0ixd.log:
+  [2026-12-25 22:28:36] willSleep(s0i3): edpsuspend rc=0, calling IOAllowPowerChange
+  [2026-12-25 22:31:09] darkWakePromote: sleeps=3->4 w0=0x00000000 pm1=0x0000 gpe0=0x0000020a lid_open=1 wr=0x0 ua=0x0
+  [2026-12-25 22:31:10] poweredOn(s0i3): gpu_wakes=3->4 (waited=0ms) s0i3=1 last_us=136527284 wf=191 stage=1 -> running edp-on.sh
+  [2026-12-25 22:31:16] restoreGuards(poweredOn): debug.phx_pm_ms=250
+  [2026-12-25 22:31:16] poweredOn(s0i3): edp-on.sh rc=0 phxvcn=1 iop_ok=11928

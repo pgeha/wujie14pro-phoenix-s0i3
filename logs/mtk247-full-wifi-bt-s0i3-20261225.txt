@@ -1,0 +1,58 @@
+=== MTK v2.4.7 FULL SUITE (Wi-Fi + BT) TRUE S0i3 TEST (2026-12-25 22:57:34) ===
+debug.phxs0ix_cstate: 2
+debug.phxs0ix_oshint: 1
+debug.phx_pm_busy: 1
+debug.phx_pm_gfxoff: 1
+0x0f89a: 0x08084000
+0x01285: 0x46deed57
+debug.phxs0ix_no_rtc_wake: 1 -> 0
+Scheduling RTC wake 12/25/26 22:58:06 (sleeps_before=0 wakes_before=0)
+Sleeping now...
+--- POST-WAKE MTK v2.4.7 (Wi-Fi + BT) + S0i3 CHECK ---
+debug.phxs0ix_s0i3_status: 1
+debug.phxs0ix_s0i3_last_us: 11113496
+debug.phxs0ix_fch_s0i3_us: 11113496
+debug.phxs0ix_stat: sleeps=1 type=7 cstate=2 halt_ms=11616 loops=1 pm1_sts=0x0400 gpe0_sts=0x0000000a idlemask=0x0fdbbeb5 s0i3=1(11113496us) swdrips=11620477us
+debug.phxs0ix_blockers: none
+debug.phxfb_zerocopy: 1
+debug.phxfb_zc_faults: 0
+debug.phxvcn: 1
+debug.phxmmvm: 1
+debug.phx_pm_busy: 5
+0x05001: 0x00011201
+0x055cc: 0x00010201
+0x063d4: 0x00030011
+0x063d9: 0xc000fa00
+0x03a8c: 0x00000000
+0x0f89a: 0x08084000
+--- WI-FI ---
+	inet 192.168.x.x netmask 0xffffff00 broadcast 192.168.x.x
+	status: active
+          Firmware Version: itlwm: 2.4.7a9ac7fc fw: MT7921
+          AirDrop: Supported
+          Status: Connected
+              PHY Mode: 802.11ax
+              Channel: 44 (5GHz, 80MHz)
+              PHY Mode: 802.11b/g/n
+              Channel: 1 (2GHz, 20MHz)
+              PHY Mode: 802.11a/n/ac/ax
+--- BLUETOOTH ---
+          Address: XX:XX:XX:XX:XX:XX
+          State: On
+          Chipset: SRS_7922
+          Firmware Version: HCI Revision:2515, LMP Subrevision:2506
+              Address: XX:XX:XX:XX:XX:XX
+              Firmware Version: 0.0.1
+              Address: XX:XX:XX:XX:XX:XX
+              Address: XX:XX:XX:XX:XX:XX
+--- METAL ---
+results: 4096/4096 correct (out[1]=0x9e3779b8, expected 0x9e3779b8)
+--- phxs0ixd.log tail ---
+w OTG0_OTG_CONTROL=0           0x05001 = 0x00011200
+w PANEL_PWRSEQ0_CNTL DIGON=0 BLON=0 0x063d4 = 0x00030000
+edpsuspend: done (SCRATCH0=0x00000002 OTG0=0x00001200 VID0=0x00100200 PWRSEQ0=0x00030000)
+[2026-12-25 22:57:38] willSleep(s0i3): edpsuspend rc=0, calling IOAllowPowerChange
+[2026-12-25 22:58:06] darkWake(stay): sleeps=0->1 w0=0x00000000 pm1=0x0400 gpe0=0x0000000a lid_open=1 -> keeping screen off
+[2026-12-25 22:58:07] poweredOn(s0i3): gpu_wakes=0->1 (waited=0ms) s0i3=1 last_us=11113496 wf=191 stage=1 -> running edp-on.sh
+[2026-12-25 22:58:10] restoreGuards(poweredOn): debug.phx_pm_ms=250
+[2026-12-25 22:58:10] poweredOn(s0i3): edp-on.sh rc=0 phxvcn=1 iop_ok=2526

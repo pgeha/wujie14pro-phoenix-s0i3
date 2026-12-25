@@ -1,0 +1,65 @@
+=== STEP 5A: 3-CYCLE PURE DAEMON-DRIVEN S0i3 TEST (AC) 2026-12-25 22:22:22 ===
+debug.phxs0ix_no_rtc_wake: 1 -> 0
+
+==================== CYCLE 1/3 (2026-12-25 22:22:22) ====================
+Cycle 1: scheduling RTC wake 12/25/26 22:22:55 (sleeps_before=0 wakes_before=0)
+Sleeping now...
+Cycle 1 RESULT: s0i3=1 last_us=19116853 fch_us=19116853 lit_poll_ms=2600 vcn=1 mmvm=1 busy=0
+  stat: sleeps=1 type=7 cstate=2 halt_ms=19631 loops=1 pm1_sts=0x0400 gpe0_sts=0x0000000a idlemask=0x0fdb3eb5 s0i3=1(19116853us) swdrips=19636786us
+  blockers: none
+  regs: 0x05001: 0x00011201 0x055cc: 0x00010201 0x055c8: 0x00000110 0x063d4: 0x00030011 0x063d9: 0xc000fa00 0x03a8c: 0x00000000 0x0f89a: 0x08084000 
+  metal: results: 4096/4096 correct (out[1]=0x9e3779b8, expected 0x9e3779b8)
+Cycle 1: PASS!
+
+==================== CYCLE 2/3 (2026-12-25 22:23:02) ====================
+Cycle 2: scheduling RTC wake 12/25/26 22:23:35 (sleeps_before=1 wakes_before=1)
+Sleeping now...
+Cycle 2 RESULT: s0i3=1 last_us=19116853 fch_us=19116853 lit_poll_ms=0 vcn=1 mmvm=1 busy=2
+  stat: sleeps=1 type=7 cstate=2 halt_ms=19631 loops=1 pm1_sts=0x0400 gpe0_sts=0x0000000a idlemask=0x0fdb3eb5 s0i3=1(19116853us) swdrips=19636786us
+  blockers: none
+  regs: 0x05001: 0x00011201 0x055cc: 0x00010201 0x055c8: 0x00000110 0x063d4: 0x00030010 0x063d9: 0xc0000000 0x03a8c: 0x00000000 0x0f89a: 0x08084000 
+  metal: results: 4096/4096 correct (out[1]=0x9e3779b8, expected 0x9e3779b8)
+Cycle 2: FAIL!
+
+==================== CYCLE 3/3 (2026-12-25 22:24:19) ====================
+Cycle 3: scheduling RTC wake 12/25/26 22:24:52 (sleeps_before=1 wakes_before=1)
+Sleeping now...
+Cycle 3 RESULT: s0i3=1 last_us=14425477 fch_us=14425477 lit_poll_ms=2200 vcn=1 mmvm=1 busy=0
+  stat: sleeps=2 type=7 cstate=2 halt_ms=14929 loops=1 pm1_sts=0x0400 gpe0_sts=0x0000000a idlemask=0x3fdb3eb5 s0i3=1(14425477us) swdrips=14934625us
+  blockers: none
+  regs: 0x05001: 0x00011201 0x055cc: 0x00010201 0x055c8: 0x00000110 0x063d4: 0x00030011 0x063d9: 0xc000fa00 0x03a8c: 0x00000000 0x0f89a: 0x08084000 
+  metal: results: 4096/4096 correct (out[1]=0x9e3779b8, expected 0x9e3779b8)
+Cycle 3: PASS!
+
+=== STEP 5A SUMMARY: 2/3 CYCLES PASSED (2026-12-25 22:24:59) ===
+--- phxs0ixd.log tail ---
+[2026-12-25 22:23:39] poweredOn(s0i3): gpu_wakes=1->1 (waited=3000ms) s0i3=1 last_us=19116853 wf=191 stage=1 -> running edp-on.sh
+[2026-12-25 22:23:40] restoreGuards(poweredOn): debug.phx_pm_ms=250
+[2026-12-25 22:23:40] poweredOn(s0i3): edp-on.sh rc=0 phxvcn=1 iop_ok=3418
+[2026-12-25 22:24:20] willSleep(s0i3): prev_wakes=1 zc=0 mmvm=1 duty=0xc000fa00 pm_ms_was=250
+edp_save: saved live DCN globals to /Users/Shared/gpu/hdmi/edp_globals.txt (SDPIF0=0x18008007 FB=0x8000..0x80ff/+0x7a0 COMPBUF=0x00040202 DET0=0x00000303 GTIMER=0x00001001 SYS_AP=0x200000..0x800003f)
+edp_save DCCG: SYMCLKA=0x00000001 PHYASYM=0x00000000 DPREF=0x00000000 OTG_DIV=0x00000db6 GATE1=0x00000000 GATE2=0x00000000 GATE3=0x00505500 US_DIV=0x00120218 MS_DIV=0x00105dc0
+edpsuspend: blanking Pipe 0 + DP0/OTG0 off + UNIPHY_A off + DMUB D3 for True S0i3...
+w UVD_POWER_STATUS disarm PG_EN 0x07e02 = 0x00000101
+w HUBP0_DCHUBP_CNTL=BLANK      0x03ab3 = 0x100f1003
+w DP0_DP_VID_STREAM_CNTL=0     0x055cc = 0x00010200
+w DP0_DP_LINK_CNTL=0           0x055c8 = 0x00000000
+w DIG0_DIG_BE_EN_CNTL=0        0x05572 = 0x00000000
+w OTG0_OTG_CONTROL=0           0x05001 = 0x00011200
+cmd at 0x280: 000000003c000180 f414000100000000 0000000000000000 0000000000000000
+w INBOX1_WPTR                  0x03696 = 0x000002c0
+rptr 0x2c0 after 1 polls (consumed); reply words: 000000003c000180 f414000100000000
+w PANEL_PWRSEQ0_CNTL DIGON=0 BLON=0 0x063d4 = 0x00030000
+w DMCUB_GPINT_NOTIFY_STREAM0   0x036b8 = 0x10080000
+cmd at 0x2c0: 0000000000000148 0000000000000000 0000000000000000 0000000000000000
+w INBOX1_WPTR                  0x03696 = 0x00000300
+rptr 0x300 after 1 polls (consumed); reply words: 0000000000000148 0000000000000000
+cmd at 0x300: 0000000804000348 0000000000000000 0000000000000000 0000000000000000
+w INBOX1_WPTR                  0x03696 = 0x00000340
+rptr 0x340 after 1 polls (consumed); reply words: 0000000804000348 0000000000000000
+edpsuspend: done (SCRATCH0=0x00000003 OTG0=0x00001200 VID0=0x00100200 PWRSEQ0=0x00030000)
+[2026-12-25 22:24:20] willSleep(s0i3): edpsuspend rc=0, calling IOAllowPowerChange
+[2026-12-25 22:24:52] darkWake(stay): sleeps=1->2 w0=0x00000000 pm1=0x0400 gpe0=0x0000000a lid_open=1 -> keeping screen off
+[2026-12-25 22:24:52] poweredOn(s0i3): gpu_wakes=1->2 (waited=0ms) s0i3=1 last_us=14425477 wf=191 stage=1 -> running edp-on.sh
+[2026-12-25 22:24:55] restoreGuards(poweredOn): debug.phx_pm_ms=250
+[2026-12-25 22:24:55] poweredOn(s0i3): edp-on.sh rc=0 phxvcn=1 iop_ok=5634
