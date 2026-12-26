@@ -30,10 +30,13 @@
 #include <IOKit/IOBufferMemoryDescriptor.h>
 #include <IOKit/IOMemoryDescriptor.h>
 #include <IOKit/IOMessage.h>
+#include <IOKit/IODeviceTreeSupport.h>
+#include <IOKit/IONVRAM.h>
 #include <IOKit/acpi/IOACPIPlatformDevice.h>
 #include <IOKit/pci/IOPCIDevice.h>
 #include <IOKit/pwr_mgt/RootDomain.h>
 #include <libkern/OSAtomic.h>
+#include <libkern/c++/OSData.h>
 #include <libkern/c++/OSDictionary.h>
 #include <libkern/c++/OSNumber.h>
 #include <pexpert/pexpert.h>
@@ -179,7 +182,23 @@ static int gTraceCmos   = 0;   // >0 (e.g. 0x7F): single-CPU IF=0 quiesce/halt/a
 static int gTraceAwake  = 0;   // 0=safe default (no multi-core 0x70/0x71 writes that race AppleRTC); 1=enable awake black-box CMOS writes
 static const int gRsmuAuto = 0;// hard-disabled on WUJIE 14 Pro (no ITS0/P3TA battery table override)
 static int gNoIdle      = 0;   // 1 if boot-arg -phxs0ix_no_idle left gPmDispatch.MachineIdle = nullptr (v18.1 parity)
+static int gS4Armed     = 0;   // 1=select S4 Hibernate (sleepType=4) on next sleep (cleared automatically on wake)
+static int gS4HonorMode = 1;   // 1=hibernatemode==25 (or odd hibernateMode) also selects S4 Hibernate (sleepType=4)
 static uint8_t gPmrdMask = 0;  // monotonic sleep/wake PMRD milestone bitmask (mirrored to CMOS 0x75 only when gTraceAwake != 0)
+
+// Tahoe 25G83 IOPMInstallSystemSleepPolicyHandler ABI (verified from PhxSleepPolicy.kext disassembly)
+struct PhxSleepPolicyVars {
+    uint8_t  pad[0x28];
+    uint32_t hibernateMode; // offset 0x28
+};
+struct PhxSleepPolicyParams {
+    uint16_t version;       // +0x00: must be 2
+    uint16_t reserved;      // +0x02: 0
+    uint32_t sleepType;     // +0x04: 7 = DeepIdle (S0i3), 4 = Hibernate (S4)
+    uint8_t  rest[0x38];    // total 0x40 bytes
+};
+static_assert(offsetof(PhxSleepPolicyVars, hibernateMode) == 0x28, "PhxSleepPolicyVars.hibernateMode offset mismatch");
+static_assert(sizeof(PhxSleepPolicyParams) == 0x40, "PhxSleepPolicyParams size mismatch");
 
 // Live diagnostics / telemetry
 static struct {
@@ -246,6 +265,14 @@ static struct {
     int d3HotCount;
     int vgaRestored;
     int rtcBlocked;
+    int policyInstalled;
+    int policyCalls;
+    int policyLastType;
+    int policyLastMode;
+    int s4Sleeps;
+    int s4KeyWrites;
+    int ecRegCount;
+    int ecRegLast;
 } gSt;
 
 static uint64_t gLastHaltTsc = 0;
@@ -940,8 +967,27 @@ static int xhcDiagSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *re
 static int xhcPciSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req);
 static int nhi1DiagSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req);
 static int nhi1ProbeSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req);
+static int ecRegNowSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req);
 static int cpuDiagSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req);
 static int aoacDiagSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req);
+
+static IOReturn phxSleepPolicyHandler(void *target, const PhxSleepPolicyVars *vars, PhxSleepPolicyParams *params) {
+    (void)target;
+    if (!vars || !params)
+        return kIOReturnBadArgument;
+    bzero(params, sizeof(*params));
+    params->version = 2;
+    const uint32_t hmode = vars->hibernateMode;
+    const bool armed = (__atomic_load_n(&gS4Armed, __ATOMIC_ACQUIRE) != 0);
+    const bool honorMode = (__atomic_load_n(&gS4HonorMode, __ATOMIC_ACQUIRE) != 0);
+    const bool wantS4 = armed || (honorMode && (hmode == 25u || (hmode & 1u) != 0));
+    const uint32_t st = wantS4 ? 4u : 7u; // 4 = kIOPMSleepTypeHibernate (S4), 7 = kIOPMSleepTypeDeepIdle (S0i3)
+    params->sleepType = st;
+    gSt.policyCalls++;
+    gSt.policyLastType = static_cast<int>(st);
+    gSt.policyLastMode = static_cast<int>(hmode);
+    return kIOReturnSuccess;
+}
 
 static int cstateSysctl(struct sysctl_oid *oidp, void *, int, struct sysctl_req *req) {
     int v = __atomic_load_n(&gCStateMode, __ATOMIC_ACQUIRE);
@@ -1010,6 +1056,10 @@ SYSCTL_INT(_debug, OID_AUTO, phxs0ix_trace_awake, CTLFLAG_RW | CTLFLAG_LOCKED, &
            "0=no awake multi-core CMOS 0x70/0x71 writes (AppleRTC race-free default), 1=enable awake black-box trace");
 SYSCTL_INT(_debug, OID_AUTO, phxs0ix_rsmu_auto, CTLFLAG_RD | CTLFLAG_LOCKED, const_cast<int *>(&gRsmuAuto), 0,
            "Disabled (0) on WUJIE 14 Pro: upstream ITS0/P3TA battery table overrides are blocked");
+SYSCTL_INT(_debug, OID_AUTO, phxs0ix_s4_armed, CTLFLAG_RW | CTLFLAG_LOCKED, &gS4Armed, 0,
+           "1=select S4 Hibernate (sleepType=4) on next sleep (auto-cleared on wake)");
+SYSCTL_INT(_debug, OID_AUTO, phxs0ix_s4_honor_mode, CTLFLAG_RW | CTLFLAG_LOCKED, &gS4HonorMode, 0,
+           "1=hibernatemode==25 (or odd mode) also selects S4 Hibernate (sleepType=4)");
 
 #define S0IX_RO(name, field, desc) \
     SYSCTL_INT(_debug, OID_AUTO, name, CTLFLAG_RD | CTLFLAG_LOCKED, (int *)&gSt.field, 0, desc)
@@ -1076,6 +1126,14 @@ S0IX_RO(phxs0ix_hpet_fixes,       hpetFixCount,     "HPET standing comparators c
 S0IX_RO(phxs0ix_d3hot_count,      d3HotCount,       "PCIe devices placed in D3hot");
 S0IX_RO(phxs0ix_vga_restored,     vgaRestored,      "Count of S0i3 wakes where 3:0.0/0:8.1 PCI config was reset and restored");
 S0IX_RO(phxs0ix_rtc_blocked,      rtcBlocked,       "Count of BSP Deep Idle halts with RTC wake blocked");
+S0IX_RO(phxs0ix_policy_installed, policyInstalled,  "1 if PhxS0ix installed IOPMInstallSystemSleepPolicyHandler (-1 if another was first)");
+S0IX_RO(phxs0ix_policy_calls,     policyCalls,      "Number of system sleep policy evaluations");
+S0IX_RO(phxs0ix_policy_last_type, policyLastType,   "Last sleepType returned by PhxS0ix policy (7=S0i3, 4=S4)");
+S0IX_RO(phxs0ix_policy_last_mode, policyLastMode,   "Last hibernateMode observed by PhxS0ix policy");
+S0IX_RO(phxs0ix_s4_sleeps,        s4Sleeps,         "Count of S4/Hibernate sleeps observed in setPowerState(0)");
+S0IX_RO(phxs0ix_s4_key_writes,    s4KeyWrites,      "Count of IOHibernateRTCVariables writes to NVRAM /options");
+S0IX_RO(phxs0ix_ec_reg_cnt,       ecRegCount,       "Count of PNP0C09._REG(3, 1) post-S4 EC re-registrations");
+S0IX_RO(phxs0ix_ec_reg_last,      ecRegLast,        "Last IOReturn from PNP0C09._REG(3, 1)");
 
 SYSCTL_PROC(_debug, OID_AUTO, phxs0ix_stat, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED,
             gLastSummary, 0, statSysctl, "A", "Last sleep/wake summary");
@@ -1123,6 +1181,8 @@ SYSCTL_PROC(_debug, OID_AUTO, phxs0ix_nhi1_diag, CTLTYPE_STRING | CTLFLAG_RD | C
             nullptr, 0, nhi1DiagSysctl, "A", "Live + last USB4 NHI1 (1022:1669) BAR0/router diagnostics");
 SYSCTL_PROC(_debug, OID_AUTO, phxs0ix_nhi1_probe, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED,
             nullptr, 0, nhi1ProbeSysctl, "I", "Live NHI1 USB4 probe: 1=RO CS0..6, 2=SLP, 3=SLP+D3+PS3, 4=restore D0+PS0 (+0x10=RST), 5=D3+PS3 only");
+SYSCTL_PROC(_debug, OID_AUTO, phxs0ix_ec_reg_now, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED,
+            nullptr, 0, ecRegNowSysctl, "I", "Write non-zero to evaluate PNP0C09._REG(3, 1) immediately");
 
 static struct sysctl_oid *const kOids[] = {
     &sysctl__debug_phxs0ix_cstate, &sysctl__debug_phxs0ix_pwrbtn, &sysctl__debug_phxs0ix_no_rtc_wake,
@@ -1134,6 +1194,7 @@ static struct sysctl_oid *const kOids[] = {
     &sysctl__debug_phxs0ix_lps0, &sysctl__debug_phxs0ix_pc6_en, &sysctl__debug_phxs0ix_bm_fix,
     &sysctl__debug_phxs0ix_acpi_ps3, &sysctl__debug_phxs0ix_aspm_l12,
     &sysctl__debug_phxs0ix_test_ms, &sysctl__debug_phxs0ix_trace_cmos, &sysctl__debug_phxs0ix_trace_awake, &sysctl__debug_phxs0ix_rsmu_auto,
+    &sysctl__debug_phxs0ix_s4_armed, &sysctl__debug_phxs0ix_s4_honor_mode,
     &sysctl__debug_phxs0ix_ready, &sysctl__debug_phxs0ix_prev_trace, &sysctl__debug_phxs0ix_prev_aux,
     &sysctl__debug_phxs0ix_prev_s0i3, &sysctl__debug_phxs0ix_prev_imlo, &sysctl__debug_phxs0ix_prev_bringup,
     &sysctl__debug_phxs0ix_prev_pmrd, &sysctl__debug_phxs0ix_prev_pmcap,
@@ -1159,6 +1220,10 @@ static struct sysctl_oid *const kOids[] = {
     &sysctl__debug_phxs0ix_s0i3_last_us, &sysctl__debug_phxs0ix_s0i3_last_ms, &sysctl__debug_phxs0ix_s0i3_total_us, &sysctl__debug_phxs0ix_fch_s0i3_us,
     &sysctl__debug_phxs0ix_swdrips_last_us, &sysctl__debug_phxs0ix_hpet_fixes, &sysctl__debug_phxs0ix_d3hot_count,
     &sysctl__debug_phxs0ix_vga_restored, &sysctl__debug_phxs0ix_rtc_blocked,
+    &sysctl__debug_phxs0ix_policy_installed, &sysctl__debug_phxs0ix_policy_calls,
+    &sysctl__debug_phxs0ix_policy_last_type, &sysctl__debug_phxs0ix_policy_last_mode,
+    &sysctl__debug_phxs0ix_s4_sleeps, &sysctl__debug_phxs0ix_s4_key_writes,
+    &sysctl__debug_phxs0ix_ec_reg_cnt, &sysctl__debug_phxs0ix_ec_reg_last,
     &sysctl__debug_phxs0ix_stat, &sysctl__debug_phxs0ix_blockers, &sysctl__debug_phxs0ix_pci_d0,
     &sysctl__debug_phxs0ix_raw_metrics, &sysctl__debug_phxs0ix_raw_hex,
     &sysctl__debug_phxs0ix_cpu_diag, &sysctl__debug_phxs0ix_aoac_diag,
@@ -1169,7 +1234,7 @@ static struct sysctl_oid *const kOids[] = {
     &sysctl__debug_phxs0ix_rsmu_stat, &sysctl__debug_phxs0ix_rsmu_send,
     &sysctl__debug_phxs0ix_idle_stat, &sysctl__debug_phxs0ix_xhc_diag,
     &sysctl__debug_phxs0ix_xhc_pci, &sysctl__debug_phxs0ix_nhi1_diag,
-    &sysctl__debug_phxs0ix_nhi1_probe,
+    &sysctl__debug_phxs0ix_nhi1_probe, &sysctl__debug_phxs0ix_ec_reg_now,
 };
 
 } // namespace
@@ -1196,6 +1261,7 @@ public:
     void nhi1Usb4PmSleepHook();
     void nhi1Usb4PmWakeHook();
     void runPs3Pulse(uint32_t mask);
+    void runEcReg();
     void formatRsmuStat(char *out, size_t cap);
     int  rsmuSend(uint32_t msg, uint32_t arg0, uint32_t arg1, uint32_t *outResp, uint32_t *outArg0);
     int  applyRsmuProfile(int mode); // disabled on WUJIE 14 Pro (returns -10)
@@ -1205,11 +1271,13 @@ private:
     thread_call_t lateCall{nullptr};
     thread_call_t wakeProbe100ms{nullptr};
     thread_call_t idleHoldCall{nullptr};
+    thread_call_t ecRegCall{nullptr};
     IONotifier *pmInterest{nullptr};
     uint32_t wakeHbGen{0};
     bool sysctlsRegistered{false};
     bool pmJoined{false};
     bool sawDeepIdleSleep{false};
+    bool sawS4Sleep{false};
     uint32_t acpiPs3Entered{0};
     static constexpr uint32_t kNumAcpiDevs = 12;
     static constexpr uint32_t kAcpiDevMask = (1u << kNumAcpiDevs) - 1u;
@@ -1313,8 +1381,10 @@ private:
     static void lateInit(thread_call_param_t self, thread_call_param_t);
     static void onWakeProbeTimer(thread_call_param_t self, thread_call_param_t tag);
     static void onIdleHoldExpire(thread_call_param_t self, thread_call_param_t);
+    static void onEcRegTimer(thread_call_param_t self, thread_call_param_t);
     static IOReturn onPmInterest(void *target, void *refCon, UInt32 messageType,
                                  IOService *provider, void *messageArgument, vm_size_t argSize);
+    void persistHibernateKey();
     void armWakeProbes();
     bool ensureRootPci();
     void probeApicAndCState();
@@ -1413,12 +1483,30 @@ bool PhxS0ix::start(IOService *provider) {
     setProperty("IOPlatformQuiesceAction", static_cast<unsigned long long>(kActionPriority), 32);
     setProperty("IOPlatformActiveAction",  static_cast<unsigned long long>(kActionPriority), 32);
     setProperty("PhxS0ixReady", kOSBooleanTrue);
-    setProperty("PhxS0ixVariant", "wujie14pro-s0i3-v1");
+    setProperty("PhxS0ixVariant", "wujie14pro-s0i3-s4-v2");
+
+    // Install dynamic S0i3/S4 sleep policy handler immediately (first-come wins in IOPMrootDomain).
+    {
+        IOPMrootDomain *rd = IOService::getPMRootDomain();
+        const OSSymbol *sym = OSSymbol::withCString("IOPMInstallSystemSleepPolicyHandler");
+        IOReturn prc = kIOReturnNotReady;
+        if (rd && sym) {
+            prc = rd->callPlatformFunction(sym, false,
+                                           reinterpret_cast<void *>(&phxSleepPolicyHandler),
+                                           this, nullptr, nullptr);
+        }
+        OSSafeReleaseNULL(sym);
+        gSt.policyInstalled = (prc == kIOReturnSuccess) ? 1 : -1;
+        IOLog("PhxS0ix: sleep policy install -> 0x%x (%s)\n",
+              static_cast<unsigned>(prc),
+              (prc == kIOReturnSuccess) ? "ours" : "another handler was first");
+    }
 
     // Defer sysctl registration & PCI/MMIO probes by 15s (bootloader-injected kext starts before BSD).
     lateCall = thread_call_allocate(&PhxS0ix::lateInit, this);
     wakeProbe100ms = thread_call_allocate(&PhxS0ix::onWakeProbeTimer, this);
     idleHoldCall = thread_call_allocate(&PhxS0ix::onIdleHoldExpire, this);
+    ecRegCall = thread_call_allocate(&PhxS0ix::onEcRegTimer, this);
     if (lateCall) {
         uint64_t deadline = 0;
         clock_interval_to_deadline(15000, kMillisecondScale, &deadline);
@@ -1605,6 +1693,65 @@ void PhxS0ix::evalAcpiPs3(uint32_t mask, bool toPs3) {
     }
 }
 
+void PhxS0ix::onEcRegTimer(thread_call_param_t self, thread_call_param_t) {
+    if (self)
+        static_cast<PhxS0ix *>(self)->runEcReg();
+}
+
+void PhxS0ix::persistHibernateKey() {
+    IOPMrootDomain *rd = getPMRootDomain();
+    OSObject *prop = rd ? rd->copyProperty("IOHibernateRTCVariables") : nullptr;
+    OSData *keyData = OSDynamicCast(OSData, prop);
+    IORegistryEntry *optEntry = IORegistryEntry::fromPath("/options", gIODTPlane);
+    IODTNVRAM *nvram = OSDynamicCast(IODTNVRAM, optEntry);
+    if (nvram && keyData && keyData->getLength() > 0) {
+        const OSSymbol *sym = OSSymbol::withCString("IOHibernateRTCVariables");
+        OSData *copy = OSData::withBytes(keyData->getBytesNoCopy(), keyData->getLength());
+        if (sym && copy && nvram->setProperty(sym, copy))
+            gSt.s4KeyWrites++;
+        OSSafeReleaseNULL(copy);
+        OSSafeReleaseNULL(sym);
+        IOLog("PhxS0ix: persisted IOHibernateRTCVariables (%u bytes, total=%d)\n",
+              static_cast<unsigned>(keyData->getLength()), gSt.s4KeyWrites);
+    } else {
+        IOLog("PhxS0ix: persistHibernateKey skipped (nvram=%d keyLen=%u)\n",
+              nvram ? 1 : 0, keyData ? static_cast<unsigned>(keyData->getLength()) : 0u);
+    }
+    OSSafeReleaseNULL(optEntry);
+    OSSafeReleaseNULL(prop);
+}
+
+void PhxS0ix::runEcReg() {
+    OSDictionary *match = IOService::nameMatching("PNP0C09");
+    if (!match) {
+        gSt.ecRegLast = -1;
+        return;
+    }
+    IOService *svc = IOService::copyMatchingService(match);
+    match->release();
+    if (!svc) {
+        gSt.ecRegLast = -1;
+        IOLog("PhxS0ix: PNP0C09 not found for _REG(3, 1)\n");
+        return;
+    }
+    IOACPIPlatformDevice *ec = OSDynamicCast(IOACPIPlatformDevice, svc);
+    if (ec) {
+        OSObject *args[2] = { OSNumber::withNumber(3ULL, 32), OSNumber::withNumber(1ULL, 32) };
+        IOReturn rc = static_cast<IOReturn>(-2);
+        if (args[0] && args[1])
+            rc = ec->evaluateObject("_REG", nullptr, args, 2);
+        OSSafeReleaseNULL(args[0]);
+        OSSafeReleaseNULL(args[1]);
+        gSt.ecRegLast = static_cast<int>(rc);
+        gSt.ecRegCount++;
+        IOLog("PhxS0ix: %s._REG(3, 1) -> 0x%x (cnt=%d)\n",
+              ec->getName(), static_cast<unsigned>(rc), gSt.ecRegCount);
+    } else {
+        gSt.ecRegLast = -1;
+    }
+    svc->release();
+}
+
 IOReturn PhxS0ix::setPowerState(unsigned long ordinal, IOService *whichDevice) {
     (void)whichDevice;
     if (ordinal == 0) {
@@ -1633,8 +1780,21 @@ IOReturn PhxS0ix::setPowerState(unsigned long ordinal, IOService *whichDevice) {
             if (gNhi1Fix && !gUsb4PmActive)
                 nhi1PrepareSleep();
             xhcPreSleep();
+        } else if (st == 4u || st == 5u || st == 3u) {
+            sawS4Sleep = true;
+            gSt.s4Sleeps++;
+            persistHibernateKey();
         }
     } else {
+        __atomic_store_n(&gS4Armed, 0, __ATOMIC_RELEASE);
+        if (sawS4Sleep) {
+            sawS4Sleep = false;
+            if (ecRegCall) {
+                uint64_t dl = 0;
+                clock_interval_to_deadline(2000, kMillisecondScale, &dl);
+                thread_call_enter_delayed(ecRegCall, dl);
+            }
+        }
         const bool wasDeepIdle = sawDeepIdleSleep;
         if (sawDeepIdleSleep) {
             sawDeepIdleSleep = false;
@@ -3363,6 +3523,17 @@ bool PhxS0ix::nhi1Usb4Sleep(char *out, size_t cap) {
 void PhxS0ix::nhi1Usb4PmSleepHook() {
     if (!nhi1Dev)
         return;
+    uint32_t st = 0;
+    if (IOPMrootDomain *rd = getPMRootDomain()) {
+        OSObject *prop = rd->copyProperty("IOPMSystemSleepType");
+        if (OSNumber *n = OSDynamicCast(OSNumber, prop))
+            st = n->unsigned32BitValue();
+        OSSafeReleaseNULL(prop);
+    }
+    if (st != 7u) {
+        IOLog("PhxS0ix: usb4pm_slp skipped (sleepType=%u != 7)\n", static_cast<unsigned>(st));
+        return;
+    }
     const uint32_t im0 = pmcReg ? pmcReg[kPmcRegScratch / 4] : 0u;
     const uint16_t pm0 = nhi1Dev->configRead16(nhi1PmCap + 4);
     const uint16_t cmd0 = nhi1Dev->configRead16(kIOPCIConfigCommand);
@@ -3730,6 +3901,11 @@ void PhxS0ix::stop(IOService *provider) {
         thread_call_free(idleHoldCall);
         idleHoldCall = nullptr;
     }
+    if (ecRegCall) {
+        thread_call_cancel_wait(ecRegCall);
+        thread_call_free(ecRegCall);
+        ecRegCall = nullptr;
+    }
     __atomic_store_n(&gIdleSleepHold, false, __ATOMIC_RELEASE);
     if (pmInterest) {
         pmInterest->remove();
@@ -4057,6 +4233,16 @@ static int nhi1ProbeSysctl(struct sysctl_oid *oidp, void *, int, struct sysctl_r
         return err;
     if (v != 0)
         gSelf->runNhi1Probe(v);
+    return 0;
+}
+
+static int ecRegNowSysctl(struct sysctl_oid *oidp, void *, int, struct sysctl_req *req) {
+    int v = 0;
+    int err = sysctl_handle_int(oidp, &v, 0, req);
+    if (err || !req->newptr || !gSelf)
+        return err;
+    if (v != 0)
+        gSelf->runEcReg();
     return 0;
 }
 

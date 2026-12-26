@@ -116,9 +116,9 @@ while :; do
     fi
   fi
 
-  # Wait until GPU accelerator is claimed before applying GPU knobs
+  # Wait until GPU accelerator is claimed before applying GPU knobs (skip during S4 handoff/reload)
   iop_ok="$(sysctl -n debug.nvaccel_iop_ok 2>/dev/null || echo 0)"
-  if [[ "${iop_ok:-0}" -gt 0 ]]; then
+  if [[ "${iop_ok:-0}" -gt 0 && ! -e "${RUN_DIR}/s4-handoff-active" ]]; then
     # 2. DCN 3.1.4 Hardware Zero-Copy (respect hardware fault trip and edp-on.sh lock)
     zc_faults="$(sysctl -n debug.phxfb_zc_faults 2>/dev/null || echo 0)"
     if [[ "${zc_faults:-0}" -gt 0 ]]; then
@@ -226,15 +226,16 @@ while :; do
     fi
   fi
 
-  # 9. Wujie 14 Pro True S0i3 Sleep Mode Policy
-  # NEVER arm while /var/db/phxboot.pending (90s boot canary) exists or when PhxS0ix.kext is absent (S4 recovery USB).
-  if [[ ! -e /var/db/phxboot.pending ]] && sysctl -n debug.phxs0ix_ready >/dev/null 2>&1; then
+  # 9. Wujie 14 Pro True S0i3 Sleep Mode Policy (+ S0i3->S4 Standby Relay coordination)
+  # NEVER arm while /var/db/phxboot.pending (90s boot canary) exists, while S4 handoff is active,
+  # or when PhxS0ix.kext is absent (S4 recovery USB).
+  if [[ ! -e /var/db/phxboot.pending && ! -e "${RUN_DIR}/s4-handoff-active" ]] && sysctl -n debug.phxs0ix_ready >/dev/null 2>&1; then
     sleep_req=""
     if [[ -r "${CTL}/sleep-mode" ]]; then
       read -r sleep_req < "${CTL}/sleep-mode" || true
     fi
     case "$sleep_req" in
-      s0i3|shallow|display) ;;
+      s0i3|s4|shallow|display) ;;
       *)
         sleep_req="s0i3"
         write_atomic "${CTL}/sleep-mode" "$sleep_req" 644
@@ -246,6 +247,8 @@ while :; do
         s0i3)
           sysctl -w \
             debug.phx_deep_idle_resume=1 \
+            debug.phxfb_wake_deflash=0 \
+            debug.phxs0ix_s4_armed=0 \
             debug.phxs0ix_cstate=2 \
             debug.phxs0ix_oshint=1 \
             debug.phxs0ix_hpetfix=1 \
@@ -259,20 +262,29 @@ while :; do
             debug.phxs0ix_trace_cmos=127 \
             debug.phxs0ix_trace_awake=0 \
             debug.phx_wake_cmos=0 \
-            debug.phxs0ix_d3hot=3649 \
+            debug.phxs0ix_d3hot=3585 \
             debug.phxs0ix_nhi1_fix=3 \
             debug.phxs0ix_pc6_en=0 \
             debug.phxs0ix_aspm_l12=0 \
             debug.phxs0ix_acpi_ps3=0 \
             debug.phx_pm_dcn_s0i3=127 \
             debug.phx_pm_vcn_s0i3=1 >/dev/null 2>&1 || true
-          if [[ ! -e "${RUN_DIR}/s0i3-test-active" && ! -e "${G}/allow-rtc-wake" ]]; then
+          if [[ ! -e "${RUN_DIR}/s0i3-test-active" && ! -e "${G}/allow-rtc-wake" && ! -e "${RUN_DIR}/s4-relay-armed" ]]; then
             sysctl -w debug.phxs0ix_no_rtc_wake=1 >/dev/null 2>&1 || true
           fi
           pmset -a disablesleep 0 hibernatemode 0 standby 0 autopoweroff 0 tcpkeepalive 0 proximitywake 0 womp 0 >/dev/null 2>&1 || true
           if [[ -x "$PHXCTL" && ! -e "${G}/gfxoff-off" && ! -d "${RUN_DIR}/hdmid.lock" ]]; then
             "$PHXCTL" wreg 0xf89a 0x08084000 >/dev/null 2>&1 || true
           fi
+          ;;
+        s4)
+          sysctl -w \
+            debug.phx_deep_idle_resume=0 \
+            debug.phx_pm_dcn_s0i3=0 \
+            debug.phx_pm_vcn_s0i3=0 \
+            debug.phxs0ix_s4_armed=1 \
+            debug.phxs0ix_no_rtc_wake=1 >/dev/null 2>&1 || true
+          pmset -a disablesleep 0 hibernatemode 25 standby 0 autopoweroff 0 tcpkeepalive 0 proximitywake 0 womp 0 >/dev/null 2>&1 || true
           ;;
         shallow)
           sysctl -w \

@@ -15,11 +15,11 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>21.5.12</string>
+	<string>21.6.0</string>
 	<key>CFBundleVersion</key>
-	<string>21.5.12</string>
+	<string>21.6.0</string>
 	<key>PhxS0ixVariant</key>
-	<string>wujie14pro-stage3</string>
+	<string>wujie14pro-s0i3-s4-v2</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>PhxS0ix</key>

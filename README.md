@@ -4,7 +4,8 @@
 
 [![Platform](https://img.shields.io/badge/CPU-Ryzen%207%207840HS%20(Phoenix)-orange)](#target-hardware)
 [![GPU](https://img.shields.io/badge/iGPU-Radeon%20780M%20(GC%2011.0.1)-red)](#key-hardware-breakthroughs)
-[![S0i3](https://img.shields.io/badge/Hardware%20S0i3-99.65%25%20Residency%20(VDD%3D0)-brightgreen)](#verified-results)
+[![S0i3](https://img.shields.io/badge/Hardware%20S0i3-12h%20Overnight%200%25%20Drop-brightgreen)](#verified-results)
+[![Relay](https://img.shields.io/badge/Standby%20Relay-S0i3%20%E2%86%94%20S4%20Verified-blueviolet)](docs/07-s0i3-s4-standby-relay.md)
 [![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.6.2%20(25G83)-blue)](#target-hardware)
 
 ---
@@ -15,7 +16,8 @@ Bringing up **true hardware S0i3 (Modern Standby / `VDD = 0`)** on an AMD Phoeni
 
 This repository documents the complete hardware investigation and open-sources the Wujie 14 Pro adaptation of `PhxS0ix.kext`, `phxs0ixd`, `phxcppcd.sh`, decompiled Tongfang ACPI tables, and sanitized Linux-vs-macOS register dumps that achieved:
 
-- **True Hardware S0i3 (`debug.phxs0ix_s0i3_status = 1`)** with **96.6%–99.65% hardware residency** (exact microsecond agreement between SMU `timein_s0i3_lastcapture` and FCH S0i3 counter; `4 mW` RAPL package power).
+- **True Hardware S0i3 (`debug.phxs0ix_s0i3_status = 1`)** with **96.6%–99.65% hardware residency** (exact microsecond agreement between SMU `timein_s0i3_lastcapture` and FCH S0i3 counter; `4 mW` RAPL package power; verified **12 h 5 m overnight on pure battery with `71% → 71%` (0% drop)** and zero spurious wakes).
+- **Automatic S0i3 ↔ S4 Standby Relay (`wujie14pro-s0i3-s4-v2`)**: dynamic `IOPMInstallSystemSleepPolicyHandler` keeps short lid-close sleep in zero-write True S0i3 (~2 s instant wake), automatically hands off via silent DarkWake RTC to **ACPI S4 Hibernate (0.00 W power-off)** after a configurable battery timeout (default 3 h) or low-battery threshold (default 15%), persists `IOHibernateRTCVariables` to NVRAM `/options`, re-evaluates `PNP0C09._REG(3, 1)` on S4 resume, and cleanly re-arms S0i3 for the next cycle (see [07-s0i3-s4-standby-relay.md](docs/07-s0i3-s4-standby-relay.md)).
 - **One-register hardware GFXOFF fix (`SDMA0_F32_CNTL.HALT`)**: drops macOS desktop idle Radeon 780M power from `99% busy / 2700 MHz / 11–12 W` down to **`0% busy / 800 MHz / ~1.5 W`** (total battery lit desktop power **4.19 W**) and unblocks SMU `idlemask` bit 7 (`GFXOFF`).
 - **USB4 `NHI1 (1022:1669)` `PhxUsb4Pm` driver**: sends USB4 Control Ring 0 `ROUTER_CS_5.SLP=1 → SLPR=1` before `IOPCIFamily` D3hot + single `NHI1._PS3`, clearing `idlemask` bit 25.
 - **Zero EC MMIO hazards**: strictly eliminates upstream Wujie 14 `0xFE0B0400 (ERAX)` writes, blind `0xFE800400 (ECF2)` writes, nonexistent `ECS3` calls, and `ITS0/P3TA` RSMU power-table overrides (verified via `otool -tV` binary audit).
@@ -57,7 +59,9 @@ Unlike upstream Wujie 14, the Tongfang `1d05:140b` Wujie 14 Pro exposes AMD Pink
 | Step 5A | AC | Cold boot + pure `local.phxs0ixd` | **1** | `19,116,853 us` (97.4%) / `14,425,477 us` (96.6%) | Fully automatic ~2 s lit wake, `VCN=1`, `MMVM=1`, `busy=0`, Metal `4096/4096` | [step5a-ac-daemon-s0i3-20261225.txt](logs/step5a-ac-daemon-s0i3-20261225.txt) |
 | Step 5B | AC | DCN Zero-Copy (`phxfb_zerocopy=1`) | **1** | `16,965,821 us` (97.1%) | Zero-Copy drained & restored (`FAULT=0x0`, `zc_faults=0`), Metal `4096/4096` | [step5b-zerocopy-s0i3-20261225.txt](logs/step5b-zerocopy-s0i3-20261225.txt) |
 | Step 5C | **Battery** | **Real physical lid close/open (2m 17s)** | **1** | **`136,527,284 us` (99.65%)**, `idlemask=0x3fdbbeb5` | GPE9 + GPIO0 wake, `darkWakePromote` lit wake, **4.19 W lit desktop**, Metal `4096/4096` | [step5c-pure-battery-real-lid-s0i3-20261225.txt](logs/step5c-pure-battery-real-lid-s0i3-20261225.txt) |
-| MTK v2.4.7 | AC | Official `AirportMtkWlan/Bt v2.4.7` Full Suite | **1** | `11,113,496 us` (95.7%) | Wi-Fi `802.11ax` + AirDrop + BT `SRS_7922` (`State: On`) + Zero-Copy + Metal all intact | [mtk247-full-wifi-bt-s0i3-20261225.txt](logs/mtk247-full-wifi-bt-s0i3-20261225.txt) |
+| Overnight | **Battery** | **12 h 5 m unattended overnight lid sleep** | **1** | **`43,502,637 ms` (12 h 5 m)**, `loops=1`, `blockers=none` | **Battery `71% → 71%` (0% drop over 12 h!)**, instant lid-open wake | [07-s0i3-s4-standby-relay.md](docs/07-s0i3-s4-standby-relay.md) |
+| MTK v2.4.7 | AC | Official `AirportMtkWlan/Bt v2.4.7` Full Suite (S0i3 only) | **1** | `11,113,496 us` (95.7%) | Wi-Fi `802.11ax` + AirDrop + BT `SRS_7922` (`State: On`) + Zero-Copy + Metal intact (for S0i3↔S4 relay use `v2.4.2-s4fix`) | [mtk247-full-wifi-bt-s0i3-20261225.txt](logs/mtk247-full-wifi-bt-s0i3-20261225.txt) |
+| **S0i3 ↔ S4 Relay** | **AC / Batt** | **Short S0i3 → 45 s RTC S4 Handoff → Power-Button S4 Resume → Post-S4 S0i3** | **1 → S4 → S0i3** | **`27,081 ms` S0i3 → `policy=4/mode=25` S4 (`16G`) → `10,395 ms` post-S4 S0i3 (`4 mW`)** | Zero-write short S0i3, silent DarkWake handoff, `PNP0C09._REG(3,1)` + 6 s `phxwake.sh`, BT `On` (`v2.4.2-s4fix`), Metal `4096/4096`, zero white screen (`phxfb_wake_deflash=0`) | [07-s0i3-s4-standby-relay.md](docs/07-s0i3-s4-standby-relay.md) |
 
 ---
 
@@ -87,10 +91,11 @@ Unlike upstream Wujie 14, the Tongfang `1d05:140b` Wujie 14 Pro exposes AMD Pink
 │   ├── 03-phase1-build-and-stage1-plan.md     # Phase 1 adaptation, MacKernelSDK build & otool audit
 │   ├── 04-usb4-nhi1-breakthrough-and-stage4a.md # USB4 NHI1 (1022:1669) Control Ring 0 & PhxUsb4Pm analysis
 │   ├── 05-stage4b-to-4j-xray-analysis.md      # CC6/PC6 (2-5 mW), FCH AOAC, and SMU metrics X-ray
-│   └── 06-sdma0-gfxoff-and-full-s0i3-bringup.md # Linux ground truth, SDMA0 0x0f89a root cause & full S0i3 bring-up
+│   ├── 06-sdma0-gfxoff-and-full-s0i3-bringup.md # Linux ground truth, SDMA0 0x0f89a root cause & full S0i3 bring-up
+│   └── 07-s0i3-s4-standby-relay.md            # True S0i3 <-> S4 Standby Relay kernel policy, daemon & live verification
 ├── src/
 │   ├── PhxS0ix/                               # Wujie 14 Pro PhxS0ix.kext (PhxS0ix.cpp, Info.plist, kmod_info.c, build.sh)
-│   └── phxs0ixd/                              # Wujie 14 Pro user-space daemons (phxs0ixd.c, phxcppcd.sh, plist)
+│   └── phxs0ixd/                              # Wujie 14 Pro daemons & scripts (phxs0ixd.c, phxcppcd.sh, phxwake.sh, plist)
 ├── acpi-dsl/                                  # Decompiled Tongfang 1d05:140b ACPI .dsl tables (sanitized, no raw .aml)
 ├── logs/                                      # Sanitized Linux ground-truth dumps, register diffs & macOS S0i3 logs
 └── tools/
