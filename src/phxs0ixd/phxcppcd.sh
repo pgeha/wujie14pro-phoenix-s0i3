@@ -262,7 +262,7 @@ while :; do
             debug.phxs0ix_trace_cmos=127 \
             debug.phxs0ix_trace_awake=0 \
             debug.phx_wake_cmos=0 \
-            debug.phxs0ix_d3hot=3585 \
+            debug.phxs0ix_d3hot=3649 \
             debug.phxs0ix_nhi1_fix=3 \
             debug.phxs0ix_pc6_en=0 \
             debug.phxs0ix_aspm_l12=0 \
