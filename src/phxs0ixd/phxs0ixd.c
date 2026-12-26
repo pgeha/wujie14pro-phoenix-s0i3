@@ -59,6 +59,7 @@ extern char **environ;
 static io_connect_t gRootPort = 0;
 static int gDidS0i3Sleep = 0;
 static int gDidS4Sleep = 0;
+static int gEdpLitForWake = 0;
 static int gS4RelayTriggered = 0;
 static time_t gS4RelayTriggerAt = 0;
 static int gS4HandoffPending = 0;
@@ -577,6 +578,55 @@ static void start_s4_resume_cleanup(void) {
     pthread_attr_destroy(&attr);
 }
 
+static void *s0i3_early_lit_wake_thread(void *arg) {
+    (void)arg;
+    int waited_ms = 0;
+    int cur_wakes = gPrevGpuWakes;
+    for (int i = 0; i < 60; i++) {
+        cur_wakes = sysctl_get_int("debug.phx_deep_idle_wakes", 0);
+        if (cur_wakes > gPrevGpuWakes)
+            break;
+        usleep(50000);
+        waited_ms += 50;
+    }
+
+    char zc_arg[8], mmvm_arg[8];
+    snprintf(zc_arg, sizeof(zc_arg), "%d", gZcWas);
+    snprintf(mmvm_arg, sizeof(mmvm_arg), "%d", gMmvmWas);
+    log_msg("earlyLitWake(s0i3): gpu_wakes=%d->%d (waited=%dms) s0i3=%d last_ms=%d wf=%d stage=%d -> running edp-on.sh immediately",
+            gPrevGpuWakes, cur_wakes, waited_ms,
+            sysctl_get_int("debug.phxs0ix_s0i3_status", -1),
+            sysctl_get_int("debug.phxs0ix_s0i3_last_ms", 0),
+            sysctl_get_int("debug.phx_wake_flags", 0),
+            sysctl_get_int("debug.phx_wake_stage", -1));
+
+    char *const edp_argv[] = { "/bin/bash", EDP_ON_SH, gSavedDuty, zc_arg, mmvm_arg, NULL };
+    int rc = run_cmd(edp_argv);
+
+    unlink(S4_HANDOFF_LOCK);
+    sysctl_set_int("debug.phxs0ix_no_rtc_wake", 1);
+    restore_wake_guards("earlyLitWake");
+
+    log_msg("earlyLitWake(s0i3): edp-on.sh rc=%d phxvcn=%d iop_ok=%d",
+            rc, sysctl_get_int("debug.phxvcn", 0), sysctl_get_int("debug.nvaccel_iop_ok", 0));
+    return NULL;
+}
+
+static void start_s0i3_early_lit_wake(void) {
+    int expected = 0;
+    if (!__atomic_compare_exchange_n(&gEdpLitForWake, &expected, 1, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE))
+        return;
+    pthread_t tid;
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    if (pthread_create(&tid, &attr, s0i3_early_lit_wake_thread, NULL) != 0) {
+        log_msg("earlyLitWake(s0i3): pthread_create failed errno=%d", errno);
+        __atomic_store_n(&gEdpLitForWake, 0, __ATOMIC_RELEASE);
+    }
+    pthread_attr_destroy(&attr);
+}
+
 static int s4_relay_is_due(time_t now, int *out_on_ac, int *out_soc, const char **out_reason) {
     int on_ac = 0, soc = -1;
     read_power_info(&on_ac, &soc);
@@ -705,8 +755,10 @@ static void darkwake_timer_cb(CFRunLoopTimerRef timer, void *info) {
         IOReturn kr = IOPMAssertionDeclareUserActivity(CFSTR("Wujie14ProS0i3FullWake"), kIOPMUserActiveLocal, &gPromoteAid);
         if (kr == kIOReturnSuccess)
             gPromoteTicks = 16;
-        log_msg("darkWakePromote: sleeps=%d->%d w0=0x%08lx pm1=0x%04lx gpe0=0x%08lx lid_open=%d wr=0x%x ua=0x%x",
+        log_msg("darkWakePromote: sleeps=%d->%d w0=0x%08lx pm1=0x%04lx gpe0=0x%08lx lid_open=%d wr=0x%x ua=0x%x -> spawning earlyLitWake",
                 prev, cur_sleeps, w0, pm1_sts, gpe0_sts, lid_open, wkr, kr);
+        /* Light eDP immediately without waiting 45s for slow IOKit wake clients (e.g. en0 FW reload) */
+        start_s0i3_early_lit_wake();
     } else {
         log_msg("darkWake(stay): sleeps=%d->%d w0=0x%08lx pm1=0x%04lx gpe0=0x%08lx lid_open=%d rem=%lds -> keeping screen off",
                 prev, cur_sleeps, w0, pm1_sts, gpe0_sts, lid_open,
@@ -768,6 +820,7 @@ static void power_cb(void *refCon, io_service_t service, natural_t msgType, void
             gPrevGpuWakes = sysctl_get_int("debug.phx_deep_idle_wakes", 0);
             gPrevSleeps = sysctl_get_int("debug.phxs0ix_sleeps", 0);
             gPrevS4Sleeps = sysctl_get_int("debug.phxs0ix_s4_sleeps", 0);
+            __atomic_store_n(&gEdpLitForWake, 0, __ATOMIC_RELEASE);
             __atomic_store_n(&gS4RelayTriggered, 0, __ATOMIC_RELEASE);
             release_promote_assertion();
             gZcWas = sysctl_get_int("debug.phxfb_zerocopy", 0);
@@ -891,7 +944,7 @@ static void power_cb(void *refCon, io_service_t service, natural_t msgType, void
                 break;
             }
 
-            /* Lid is OPEN: cancel S4 relay and perform instant ~2s S0i3 lit wake! */
+            /* Lid is OPEN: cancel S4 relay and perform instant ~2s S0i3 lit wake (if not already lit by darkWakePromote) */
             __atomic_store_n(&gDidS0i3Sleep, 0, __ATOMIC_RELEASE);
             cancel_s4_rtc_wake("s0i3-user-wake");
             gS4Deadline = 0;
@@ -900,6 +953,13 @@ static void power_cb(void *refCon, io_service_t service, natural_t msgType, void
 
             gPrevSleeps = sysctl_get_int("debug.phxs0ix_sleeps", gPrevSleeps);
             release_promote_assertion();
+
+            int expected_lit = 0;
+            if (!__atomic_compare_exchange_n(&gEdpLitForWake, &expected_lit, 1, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
+                log_msg("poweredOn(s0i3): eDP already lit by earlyLitWake, skipping duplicate edp-on.sh");
+                restore_wake_guards("poweredOn-already-lit");
+                break;
+            }
             int waited_ms = 0;
             int cur_wakes = gPrevGpuWakes;
             for (int i = 0; i < 60; i++) {
